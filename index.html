@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>ETS JEGO TRUST — Votre partenaire pour vos affaires, vos projets et vos solutions</title>
+  <meta name="description" content="ETS JEGO TRUST vous accompagne à Yaoundé : assistance administrative, négociation commerciale, solutions numériques, immobilier, gestion de projets et transport international avec TRUST EXPRESS." />
+  <meta name="keywords" content="ETS JEGO TRUST, TRUST EXPRESS, Yaoundé, Cameroun, services numériques, transport colis France Cameroun, assistance administrative" />
+  <meta name="author" content="ETS JEGO TRUST" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="ETS JEGO TRUST — Votre partenaire pour vos affaires, vos projets et vos solutions" />
+  <meta property="og:description" content="Assistance administrative, solutions numériques, immobilier, gestion de projets et transport international France ↔ Cameroun." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="ETS JEGO TRUST" />
+
+  <!-- Favicon : logo local -->
+  <link rel="icon" type="image/webp" href="images/trus-logo.webp" />
+  <link rel="apple-touch-icon" href="images/trus-logo.webp" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN + config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chocolate: { DEFAULT: '#4A3028', dark: '#292524', light: '#6B4A3E' },
+            stone: { DEFAULT: '#78716C', light: '#F5F5F4', medium: '#D6D3D1' },
+            caramel: { DEFAULT: '#A16245', dark: '#8A4F37', light: '#C08A6E' },
+            trust: { DEFAULT: '#15803D', dark: '#166534', light: '#DCFCE7' },
+          },
+          fontFamily: {
+            sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          borderRadius: { card: '0.875rem', btn: '0.5rem' },
+          boxShadow: {
+            soft: '0 1px 2px rgba(41,37,36,0.04), 0 4px 16px rgba(41,37,36,0.06)',
+            card: '0 2px 4px rgba(41,37,36,0.04), 0 12px 32px rgba(41,37,36,0.10)',
+            nav: '0 1px 0 rgba(41,37,36,0.06), 0 6px 24px rgba(41,37,36,0.08)',
+          },
+          maxWidth: { site: '80rem' },
+          letterSpacing: { luxe: '0.18em' },
+        },
+      },
+    };
+  </script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Design system inline -->
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-white text-chocolate-dark font-sans antialiased overflow-x-hidden; }
+      h1, h2, h3 { @apply font-display text-chocolate-dark tracking-tight; }
+      h4, h5, h6 { @apply font-sans font-bold text-chocolate-dark; }
+      [id] { scroll-margin-top: 6rem; }
+      :focus-visible { @apply outline-none ring-2 ring-caramel ring-offset-2; }
+      ::selection { background: rgba(161, 98, 69, 0.18); }
+    }
+    @layer components {
+      .container-site { @apply max-w-site mx-auto px-5 sm:px-8 lg:px-10; }
+      .section { @apply py-20 md:py-28; }
+      .section-alt { @apply bg-stone-light; }
+      .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-luxe text-caramel mb-4; }
+      .eyebrow::before { content: ''; @apply block w-8 h-px bg-caramel; }
+      .section-title { @apply text-3xl md:text-[2.6rem] font-display font-semibold text-chocolate-dark leading-[1.15] mb-4 text-balance; }
+      .section-subtitle { @apply text-lg text-stone max-w-2xl leading-relaxed; }
+
+      .btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-btn font-semibold text-[15px] transition-all duration-200; }
+      .btn-primary { @apply btn bg-caramel text-white hover:bg-caramel-dark shadow-soft hover:shadow-card; }
+      .btn-secondary { @apply btn bg-chocolate text-white hover:bg-chocolate-dark; }
+      .btn-outline { @apply btn border border-chocolate/30 text-chocolate hover:border-chocolate hover:bg-chocolate hover:text-white; }
+      .btn-ghost { @apply btn text-chocolate hover:bg-stone-light; }
+      .btn-whatsapp { @apply btn bg-trust text-white hover:bg-trust-dark shadow-soft hover:shadow-card; }
+
+      .card { @apply relative bg-white rounded-card border border-stone-medium/70 shadow-soft hover:shadow-card transition-all duration-300; }
+      .card-accent::before { content: ''; @apply absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-caramel/60 to-transparent; }
+      .card-body { @apply p-6 md:p-8; }
+
+      .nav-link { @apply relative inline-flex items-center px-3 py-2 text-sm font-semibold text-chocolate-dark/80 hover:text-chocolate-dark transition-colors duration-200; }
+      .nav-link-active { @apply text-chocolate-dark; }
+      .nav-link-active::after { content: ''; @apply absolute left-3 right-3 -bottom-1 h-px bg-caramel; }
+
+      .form-label { @apply block text-sm font-semibold text-chocolate-dark mb-1.5; }
+      .form-input, .form-textarea, .form-select { @apply w-full px-4 py-3 rounded-btn border border-stone-medium bg-white text-chocolate-dark placeholder-stone/70 focus:border-caramel focus:ring-2 focus:ring-caramel/15 transition-colors duration-150; }
+      .form-textarea { @apply min-h-[120px] resize-y; }
+      .form-error { @apply text-sm text-red-600 mt-1 hidden; }
+
+      .badge { @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider; }
+      .badge-caramel { @apply badge bg-caramel/10 text-caramel-dark; }
+      .badge-trust { @apply badge bg-trust-light text-trust-dark; }
+
+      .stat-line { @apply border-l-2 border-caramel/60 pl-5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      [data-aos] { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+
+<body data-page="home" class="bg-white">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-caramel focus:text-white focus:rounded-btn">
+    Aller au contenu principal
+  </a>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <header id="navbar" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-medium/50 transition-all duration-300">
+    <nav class="container-site flex items-center justify-between h-16 md:h-20" aria-label="Navigation principale">
+
+      <a href="#accueil" class="flex items-center gap-3 shrink-0" aria-label="ETS JEGO TRUST — Accueil">
+        <img src="images/trus-logo.webp" alt="Logo ETS JEGO TRUST" class="h-9 md:h-11 w-auto object-contain" />
+        <span class="hidden sm:flex flex-col leading-tight">
+          <span class="font-display text-base md:text-lg font-semibold text-chocolate-dark tracking-tight">ETS JEGO TRUST</span>
+          <span class="text-[10px] md:text-[11px] text-stone tracking-luxe uppercase">Affaires · Projets · Solutions</span>
+        </span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-1">
+        <li><a href="#accueil" class="nav-link" data-nav="accueil">Accueil</a></li>
+        <li class="relative group">
+          <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false" data-mega-toggle>
+            Nos services
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-1 opacity-70"></i>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 absolute left-0 top-full pt-3 w-[560px]" data-mega-panel>
+            <div class="bg-white border border-stone-medium/70 rounded-card shadow-card p-3 grid grid-cols-2 gap-1">
+              <a href="#services" class="group/item flex items-start gap-3 p-3 rounded-btn hover:bg-stone-light transition-colors">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+                <span><span class="block text-sm font-semibold text-chocolate-dark group-hover/item:text-caramel transition-colors">Assistance &amp; entreprises</span><span class="block text-xs text-stone mt-0.5">Démarches, négociation, suivi.</span></span>
+              </a>
+              <a href="#numerique" class="group/item flex items-start gap-3 p-3 rounded-btn hover:bg-stone-light transition-colors">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="monitor" class="w-4 h-4"></i></span>
+                <span><span class="block text-sm font-semibold text-chocolate-dark group-hover/item:text-caramel transition-colors">Solutions numériques</span><span class="block text-xs text-stone mt-0.5">Sites, apps, SaaS, mobile.</span></span>
+              </a>
+              <a href="#secteurs" class="group/item flex items-start gap-3 p-3 rounded-btn hover:bg-stone-light transition-colors">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="layers" class="w-4 h-4"></i></span>
+                <span><span class="block text-sm font-semibold text-chocolate-dark group-hover/item:text-caramel transition-colors">Domaines sectoriels</span><span class="block text-xs text-stone mt-0.5">8 domaines spécialisés.</span></span>
+              </a>
+              <a href="#trust-express" class="group/item flex items-start gap-3 p-3 rounded-btn hover:bg-trust-light transition-colors">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-btn bg-trust-light text-trust shrink-0"><i data-lucide="plane" class="w-4 h-4"></i></span>
+                <span><span class="block text-sm font-semibold text-chocolate-dark group-hover/item:text-trust-dark transition-colors">TRUST EXPRESS</span><span class="block text-xs text-stone mt-0.5">France ↔ Cameroun.</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a href="#a-propos" class="nav-link" data-nav="a-propos">À propos</a></li>
+        <li><a href="#trust-express" class="nav-link" data-nav="trust-express">TRUST EXPRESS</a></li>
+        <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden md:inline-flex btn-primary text-sm px-5 py-2.5">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          Demander un devis
+        </a>
+        <button id="burger" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-btn hover:bg-stone-light transition-colors" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-6 h-6 text-chocolate-dark"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-stone-medium/50 bg-white">
+      <ul class="container-site py-4 space-y-1">
+        <li><a href="#accueil" class="block px-3 py-2.5 rounded-btn hover:bg-stone-light font-semibold text-sm" data-mobile-link>Accueil</a></li>
+        <li>
+          <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-btn hover:bg-stone-light font-semibold text-sm" aria-expanded="false" data-mobile-services-toggle>
+            Nos services
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" data-mobile-chevron></i>
+          </button>
+          <ul class="hidden pl-4 mt-1 space-y-0.5" data-mobile-services-panel>
+            <li><a href="#services" class="block px-3 py-2 rounded-btn text-sm text-stone hover:bg-stone-light hover:text-chocolate-dark" data-mobile-link>Assistance &amp; entreprises</a></li>
+            <li><a href="#numerique" class="block px-3 py-2 rounded-btn text-sm text-stone hover:bg-stone-light hover:text-chocolate-dark" data-mobile-link>Solutions numériques</a></li>
+            <li><a href="#secteurs" class="block px-3 py-2 rounded-btn text-sm text-stone hover:bg-stone-light hover:text-chocolate-dark" data-mobile-link>Domaines sectoriels</a></li>
+            <li><a href="#trust-express" class="block px-3 py-2 rounded-btn text-sm text-trust hover:bg-trust-light" data-mobile-link>TRUST EXPRESS</a></li>
+          </ul>
+        </li>
+        <li><a href="#a-propos" class="block px-3 py-2.5 rounded-btn hover:bg-stone-light font-semibold text-sm" data-mobile-link>À propos</a></li>
+        <li><a href="#trust-express" class="block px-3 py-2.5 rounded-btn hover:bg-stone-light font-semibold text-sm" data-mobile-link>TRUST EXPRESS</a></li>
+        <li><a href="#contact" class="block px-3 py-2.5 rounded-btn hover:bg-stone-light font-semibold text-sm" data-mobile-link>Contact</a></li>
+        <li class="pt-2">
+          <a href="#contact" class="btn-primary w-full" data-mobile-link>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            Demander un devis
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO ============================ -->
+    <section id="accueil" class="relative bg-chocolate-dark text-white overflow-hidden">
+      <div class="absolute inset-0" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=70" alt="" class="w-full h-full object-cover opacity-1" loading="eager" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-br from-chocolate-dark via-chocolate-dark/95 to-chocolate/85" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(161,98,69,0.25),transparent_60%)]" aria-hidden="true"></div>
+
+      <div class="container-site relative py-24 md:py-36 lg:py-44">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-luxe text-caramel-light mb-7 backdrop-blur-sm" data-aos="fade-down">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            Votre partenaire de confiance à Yaoundé
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.9rem] font-display font-semibold text-white leading-[1.08] text-balance mb-6" data-aos="fade-up">
+            Vos affaires, vos projets,<br class="hidden sm:block" />
+            <span class="text-caramel-light">notre engagement.</span>
+          </h1>
+          <p class="text-lg md:text-xl text-stone-light/85 leading-relaxed mb-9 max-w-2xl" data-aos="fade-up" data-aos-delay="100">
+            ETS JEGO TRUST vous accompagne dans vos démarches administratives, vos opérations commerciales, vos projets immobiliers et vos solutions numériques.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3" data-aos="fade-up" data-aos-delay="200">
+            <a href="#services" class="btn-primary">
+              Découvrir nos services
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark">
+              Demander un accompagnement
+            </a>
+          </div>
+
+          <div class="mt-14 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-xl" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-line">
+              <div class="text-2xl md:text-3xl font-display font-semibold text-white">12 ans</div>
+              <div class="text-xs md:text-sm text-stone-light/70 mt-1">en relation client</div>
+            </div>
+            <div class="stat-line">
+              <div class="text-2xl md:text-3xl font-display font-semibold text-white">3 ans</div>
+              <div class="text-xs md:text-sm text-stone-light/70 mt-1">en transport &amp; logistique</div>
+            </div>
+            <div class="stat-line">
+              <div class="text-2xl md:text-3xl font-display font-semibold text-white">8</div>
+              <div class="text-xs md:text-sm text-stone-light/70 mt-1">domaines d'accompagnement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PRÉSENTATION ============================ -->
+    <section class="section">
+      <div class="container-site grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+        <div data-aos="fade-right">
+          <span class="eyebrow">Qui sommes-nous</span>
+          <h2 class="section-title">Un partenaire pour simplifier vos démarches et concrétiser vos projets.</h2>
+          <p class="text-stone text-lg leading-relaxed mb-5">
+            ETS JEGO TRUST est une entreprise multiservices basée à Biyemassi, Yaoundé. Nous accompagnons les particuliers, les entrepreneurs et les entreprises dans leurs affaires, leurs projets, leurs démarches et leurs besoins logistiques et numériques.
+          </p>
+          <p class="text-stone text-lg leading-relaxed mb-8">
+            Notre approche repose sur la rigueur, la proximité et l'efficacité. Chaque mission est traitée avec méthode, transparence et un suivi personnalisé.
+          </p>
+          <a href="#a-propos" class="btn-outline">
+            En savoir plus sur nous
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div class="absolute -inset-4 bg-caramel/5 rounded-card -z-10"></div>
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=75" alt="Réunion de travail et conseil" class="rounded-card shadow-card w-full h-[420px] object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SERVICES (6 cartes) ============================ -->
+    <section id="services" class="section section-alt">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Nos services</span>
+          <h2 class="section-title">Six familles de prestations pour couvrir vos besoins.</h2>
+          <p class="section-subtitle">De l'assistance administrative aux solutions numériques, en passant par l'immobilier et la logistique internationale.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <article class="card card-accent card-body group" data-aos="fade-up">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5 group-hover:bg-caramel group-hover:text-white transition-colors"><i data-lucide="briefcase" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Assistance &amp; accompagnement</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">Démarches administratives, préparation de dossiers, rendez-vous, courses et récupération de documents.</p>
+            <a href="#assistance" class="text-caramel font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+          <article class="card card-accent card-body group" data-aos="fade-up" data-aos-delay="50">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5 group-hover:bg-caramel group-hover:text-white transition-colors"><i data-lucide="handshake" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Négociation commerciale</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">Représentation, comparaison de fournisseurs, négociation de tarifs et de délais, suivi des transactions.</p>
+            <a href="#assistance" class="text-caramel font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+          <article class="card card-accent card-body group" data-aos="fade-up" data-aos-delay="100">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5 group-hover:bg-caramel group-hover:text-white transition-colors"><i data-lucide="monitor" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Solutions numériques</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">Sites web, applications web et mobiles, SaaS et logiciels de bureau adaptés à votre activité.</p>
+            <a href="#numerique" class="text-caramel font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+          <article class="card card-accent card-body group" data-aos="fade-up">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5 group-hover:bg-caramel group-hover:text-white transition-colors"><i data-lucide="building-2" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Immobilier &amp; foncier</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">Accompagnement dans vos projets immobiliers, vérifications et sécurisation des démarches foncières.</p>
+            <a href="#secteurs" class="text-caramel font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+          <article class="card card-accent card-body group" data-aos="fade-up" data-aos-delay="50">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5 group-hover:bg-caramel group-hover:text-white transition-colors"><i data-lucide="clipboard-list" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Gestion de projets</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">Structuration, planification et suivi de vos projets, de l'idée jusqu'à la concrétisation.</p>
+            <a href="#secteurs" class="text-caramel font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+          <article class="card card-body group border-trust/30" data-aos="fade-up" data-aos-delay="100">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-trust-light text-trust mb-5 group-hover:bg-trust group-hover:text-white transition-colors"><i data-lucide="plane" class="w-6 h-6"></i></span>
+            <h3 class="text-xl font-bold mb-2">Transport &amp; logistique</h3>
+            <p class="text-stone text-sm leading-relaxed mb-5">TRUST EXPRESS : transport international de colis entre la France et le Cameroun, dans les deux sens.</p>
+            <a href="#trust-express" class="text-trust font-semibold text-sm inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Découvrir <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SOLUTIONS NUMÉRIQUES ============================ -->
+    <section id="numerique" class="section">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Numérique &amp; informatique</span>
+          <h2 class="section-title">Donnez une nouvelle dimension à vos activités grâce au numérique.</h2>
+          <p class="section-subtitle">Nous transformons vos idées en solutions numériques pour développer votre activité.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="card card-body" data-aos="fade-up">
+            <i data-lucide="globe" class="w-7 h-7 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Sites web</h3>
+            <ul class="text-sm text-stone space-y-1"><li>Vitrines</li><li>Institutionnels</li><li>E-commerce</li></ul>
+          </div>
+          <div class="card card-body" data-aos="fade-up" data-aos-delay="50">
+            <i data-lucide="code-2" class="w-7 h-7 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Applications web</h3>
+            <ul class="text-sm text-stone space-y-1"><li>Applications métier</li><li>Plateformes de gestion</li><li>Solutions sur mesure</li></ul>
+          </div>
+          <div class="card card-body" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="cloud" class="w-7 h-7 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Solutions SaaS</h3>
+            <ul class="text-sm text-stone space-y-1"><li>Logiciels en ligne</li><li>Abonnements</li><li>Outils professionnels</li></ul>
+          </div>
+          <div class="card card-body" data-aos="fade-up" data-aos-delay="150">
+            <i data-lucide="smartphone" class="w-7 h-7 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Applications mobiles</h3>
+            <ul class="text-sm text-stone space-y-1"><li>Android</li><li>iOS</li></ul>
+          </div>
+          <div class="card card-body" data-aos="fade-up" data-aos-delay="200">
+            <i data-lucide="monitor" class="w-7 h-7 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Logiciels de bureau</h3>
+            <ul class="text-sm text-stone space-y-1"><li>Gestion</li><li>Desktop</li><li>Sur mesure</li></ul>
+          </div>
+        </div>
+
+        <div class="mt-12 flex flex-wrap gap-3" data-aos="fade-up">
+          <a href="#contact" class="btn-primary">
+            Demander un projet numérique
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="btn-outline">Parler de mon besoin</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ POURQUOI NOUS CHOISIR ============================ -->
+    <section class="section section-alt">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Pourquoi nous choisir</span>
+          <h2 class="section-title">Une expertise concrète, un accompagnement de proximité.</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="card card-body text-center" data-aos="zoom-in">
+            <i data-lucide="award" class="w-9 h-9 text-caramel mx-auto mb-4"></i>
+            <h3 class="text-base font-bold mb-2">12 ans d'expérience</h3>
+            <p class="text-sm text-stone leading-relaxed">en relation client, avec un sens aigu du service et de l'écoute.</p>
+          </div>
+          <div class="card card-body text-center" data-aos="zoom-in" data-aos-delay="50">
+            <i data-lucide="scale" class="w-9 h-9 text-caramel mx-auto mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Formation en droit</h3>
+            <p class="text-sm text-stone leading-relaxed">pour sécuriser vos démarches et vos documents administratifs.</p>
+          </div>
+          <div class="card card-body text-center" data-aos="zoom-in" data-aos-delay="100">
+            <i data-lucide="truck" class="w-9 h-9 text-caramel mx-auto mb-4"></i>
+            <h3 class="text-base font-bold mb-2">3 ans en logistique</h3>
+            <p class="text-sm text-stone leading-relaxed">dans le transport et la gestion de colis internationaux.</p>
+          </div>
+          <div class="card card-body text-center" data-aos="zoom-in" data-aos-delay="150">
+            <i data-lucide="users" class="w-9 h-9 text-caramel mx-auto mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Suivi personnalisé</h3>
+            <p class="text-sm text-stone leading-relaxed">un interlocuteur dédié, disponible et à l'écoute de vos besoins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BANDEAU TRUST EXPRESS ============================ -->
+    <section class="relative section bg-trust-dark text-white overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(220,252,231,0.12),transparent_60%)]" aria-hidden="true"></div>
+      <div class="container-site relative grid lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-luxe text-trust-light mb-6">
+            <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+            Branche spécialisée
+          </span>
+          <h2 class="text-3xl md:text-[2.6rem] font-display font-semibold text-white leading-tight mb-5 text-balance">
+            TRUST EXPRESS : vos colis entre la France et le Cameroun.
+          </h2>
+          <p class="text-trust-light/90 text-lg leading-relaxed mb-8">
+            Transport international de colis, dans les deux sens. Vêtements, aliments secs, tissus, cosmétiques et bien plus encore — avec un service fiable et un suivi rigoureux.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#trust-express" class="btn bg-white text-trust-dark hover:bg-trust-light">
+              Découvrir TRUST EXPRESS
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/237650415547?text=Bonjour%20TRUST%20EXPRESS%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" class="btn-outline border-white/40 text-white hover:bg-white hover:text-trust-dark">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=75" alt="Colis prêts à être expédiés" class="rounded-card w-full h-[340px] object-cover shadow-card" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROCESSUS ============================ -->
+    <section class="section">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Notre processus</span>
+          <h2 class="section-title">Simple, clair et transparent — en 5 étapes.</h2>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <li class="card card-body" data-aos="fade-up">
+            <span class="text-caramel font-display text-3xl font-semibold">01</span>
+            <h3 class="font-bold mt-3 mb-1.5">Contact</h3>
+            <p class="text-sm text-stone leading-relaxed">Vous nous écrivez via le formulaire ou WhatsApp.</p>
+          </li>
+          <li class="card card-body" data-aos="fade-up" data-aos-delay="50">
+            <span class="text-caramel font-display text-3xl font-semibold">02</span>
+            <h3 class="font-bold mt-3 mb-1.5">Analyse</h3>
+            <p class="text-sm text-stone leading-relaxed">Nous étudions votre besoin et posons les bonnes questions.</p>
+          </li>
+          <li class="card card-body" data-aos="fade-up" data-aos-delay="100">
+            <span class="text-caramel font-display text-3xl font-semibold">03</span>
+            <h3 class="font-bold mt-3 mb-1.5">Proposition</h3>
+            <p class="text-sm text-stone leading-relaxed">Nous vous proposons une solution adaptée.</p>
+          </li>
+          <li class="card card-body" data-aos="fade-up" data-aos-delay="150">
+            <span class="text-caramel font-display text-3xl font-semibold">04</span>
+            <h3 class="font-bold mt-3 mb-1.5">Devis</h3>
+            <p class="text-sm text-stone leading-relaxed">Vous recevez un devis clair et détaillé.</p>
+          </li>
+          <li class="card card-body" data-aos="fade-up" data-aos-delay="200">
+            <span class="text-caramel font-display text-3xl font-semibold">05</span>
+            <h3 class="font-bold mt-3 mb-1.5">Suivi</h3>
+            <p class="text-sm text-stone leading-relaxed">Nous accompagnons et suivons la réalisation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ ASSISTANCE (#assistance) ============================ -->
+    <section id="assistance" class="section section-alt">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Assistance</span>
+          <h2 class="section-title">Assistance et services aux entreprises.</h2>
+          <p class="section-subtitle">Représentation, vérification, négociation et suivi administratif.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card card-body" data-aos="fade-right">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2.5"><i data-lucide="clipboard-check" class="w-5 h-5 text-caramel"></i> Représentation &amp; vérification</h3>
+            <ul class="text-stone space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Représentation dans les procédures d'achat</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Vérification des biens et contrôle des documents</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Présence lors des signatures</li>
+            </ul>
+          </div>
+          <div class="card card-body" data-aos="fade-left">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2.5"><i data-lucide="handshake" class="w-5 h-5 text-caramel"></i> Négociation commerciale</h3>
+            <ul class="text-stone space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Comparaison des fournisseurs et transporteurs</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Négociation des tarifs et des délais</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Suivi administratif des transactions</li>
+            </ul>
+          </div>
+          <div class="card card-body" data-aos="fade-right">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2.5"><i data-lucide="landmark" class="w-5 h-5 text-caramel"></i> Démarches administratives</h3>
+            <ul class="text-stone space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Administrations, ministères, ambassades</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Douanes et services portuaires</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Préparation des pièces et assistance aux rendez-vous</li>
+            </ul>
+          </div>
+          <div class="card card-body" data-aos="fade-left">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2.5"><i data-lucide="package" class="w-5 h-5 text-caramel"></i> Courses &amp; logistique</h3>
+            <ul class="text-stone space-y-2.5 text-sm">
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Courses diverses et récupération de documents</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Livraison de documents et colis</li>
+              <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trust shrink-0 mt-0.5"></i> Contrôle et réexpédition</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 8 DOMAINES SECTORIELS (#secteurs) ============================ -->
+    <section id="secteurs" class="section">
+      <div class="container-site">
+        <div class="max-w-2xl mb-10" data-aos="fade-up">
+          <span class="eyebrow">Domaines sectoriels</span>
+          <h2 class="section-title">Huit domaines d'accompagnement spécialisés.</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-12" data-aos="fade-up">
+          <a href="#event" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Évènementiel</a>
+          <a href="#foncier" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Foncier</a>
+          <a href="#bati" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Immobilier</a>
+          <a href="#finance" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Transactions</a>
+          <a href="#humaine" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Ressources humaines</a>
+          <a href="#invest" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Investissements</a>
+          <a href="#gestion" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Gestion de projets</a>
+          <a href="#sejour" class="badge bg-stone-light text-chocolate hover:bg-caramel hover:text-white transition-colors">Gestion de séjour</a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article id="event" class="card card-accent card-body" data-aos="fade-up">
+            <i data-lucide="calendar" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Évènementiel</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Accompagnement dans l'organisation et la gestion de vos évènements.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="foncier" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="50">
+            <i data-lucide="map" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Foncier</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Vérifications et accompagnement dans vos démarches foncières.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="bati" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="building-2" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Immobilier</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Accompagnement dans vos projets immobiliers et transactions.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="finance" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="150">
+            <i data-lucide="banknote" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Transactions</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Sécurisation et accompagnement de vos transactions.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="humaine" class="card card-accent card-body" data-aos="fade-up">
+            <i data-lucide="users" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Ressources humaines</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Accompagnement dans vos démarches liées aux ressources humaines.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="invest" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="50">
+            <i data-lucide="trending-up" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Investissements</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Accompagnement dans vos projets d'investissement.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="gestion" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="clipboard-list" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Gestion de projets</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Structuration, planification et suivi de vos projets.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article id="sejour" class="card card-accent card-body" data-aos="fade-up" data-aos-delay="150">
+            <i data-lucide="plane-takeoff" class="w-6 h-6 text-caramel mb-4"></i>
+            <h3 class="text-base font-bold mb-2">Gestion de séjour</h3>
+            <p class="text-sm text-stone mb-4 leading-relaxed">Organisation et accompagnement de vos séjours.</p>
+            <a href="#contact" class="text-caramel text-sm font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">Nous contacter <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ À PROPOS (#a-propos) ============================ -->
+    <section id="a-propos" class="section section-alt">
+      <div class="container-site">
+        <div class="grid lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2" data-aos="fade-right">
+            <span class="eyebrow">À propos</span>
+            <h2 class="section-title">ETS JEGO TRUST, à votre écoute depuis Yaoundé.</h2>
+            <p class="text-stone text-lg leading-relaxed mb-5">
+              ETS JEGO TRUST est une entreprise multiservices dirigée par <strong class="text-chocolate-dark font-semibold">Jego Trust</strong>, basée à Biyemassi, Yaoundé (Cameroun). Nous accompagnons particuliers, entrepreneurs et entreprises dans leurs démarches, leurs projets et leurs besoins logistiques et numériques.
+            </p>
+            <p class="text-stone text-lg leading-relaxed mb-8">
+              Notre approche s'appuie sur l'écoute, la rigueur et la transparence. Nous croyons qu'un accompagnement de qualité repose sur une compréhension fine de vos besoins et sur un suivi personnalisé à chaque étape.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="card card-body text-center">
+                <i data-lucide="target" class="w-7 h-7 text-caramel mx-auto mb-3"></i>
+                <h3 class="font-bold text-sm mb-1.5">Notre vision</h3>
+                <p class="text-xs text-stone leading-relaxed">Devenir un partenaire de référence pour les affaires et les projets.</p>
+              </div>
+              <div class="card card-body text-center">
+                <i data-lucide="compass" class="w-7 h-7 text-caramel mx-auto mb-3"></i>
+                <h3 class="font-bold text-sm mb-1.5">Notre approche</h3>
+                <p class="text-xs text-stone leading-relaxed">Écoute, méthode, transparence et suivi personnalisé.</p>
+              </div>
+              <div class="card card-body text-center">
+                <i data-lucide="shield-check" class="w-7 h-7 text-caramel mx-auto mb-3"></i>
+                <h3 class="font-bold text-sm mb-1.5">Nos engagements</h3>
+                <p class="text-xs text-stone leading-relaxed">Rigueur, disponibilité et efficacité à chaque mission.</p>
+              </div>
+            </div>
+          </div>
+          <div data-aos="fade-left">
+            <div class="card card-body">
+              <h3 class="text-lg font-bold mb-5">Informations</h3>
+              <ul class="space-y-4 text-sm">
+                <li class="flex gap-3"><i data-lucide="user" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i><span><span class="block font-semibold text-chocolate-dark">Responsable</span><span class="text-stone">Jego Trust</span></span></li>
+                <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i><span><span class="block font-semibold text-chocolate-dark">Localisation</span><span class="text-stone">Biyemassi, Yaoundé</span></span></li>
+                <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i><span><span class="block font-semibold text-chocolate-dark">Téléphone</span><a href="tel:+237650415547" class="text-stone hover:text-caramel">650 415 547</a></span></li>
+                <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i><span><span class="block font-semibold text-chocolate-dark">Email</span><a href="mailto:jegotrust@gmail.com" class="text-stone hover:text-caramel break-all">jegotrust@gmail.com</a></span></li>
+                <li class="flex gap-3"><i data-lucide="award" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i><span><span class="block font-semibold text-chocolate-dark">Expérience</span><span class="text-stone">12 ans relation client · 3 ans logistique</span></span></li>
+              </ul>
+              <a href="#contact" class="btn-primary w-full mt-6">
+                Nous contacter
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TRUST EXPRESS (#trust-express) ============================ -->
+    <section id="trust-express" class="section bg-trust-light/30">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="badge-trust mb-4"><i data-lucide="plane" class="w-3.5 h-3.5"></i> Branche spécialisée</span>
+          <h2 class="section-title">TRUST EXPRESS — Vos colis, notre priorité.</h2>
+          <p class="section-subtitle">Votre service de transport international entre la France et le Cameroun.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-14">
+          <div class="card card-body border-trust/30" data-aos="fade-right">
+            <i data-lucide="plane-landing" class="w-7 h-7 text-trust mb-3"></i>
+            <h3 class="text-base font-bold mb-1">France vers Cameroun</h3>
+            <p class="text-sm text-stone">Expédition de vos colis depuis la France vers le Cameroun.</p>
+          </div>
+          <div class="card card-body border-trust/30" data-aos="fade-left">
+            <i data-lucide="plane-takeoff" class="w-7 h-7 text-trust mb-3"></i>
+            <h3 class="text-base font-bold mb-1">Cameroun vers France</h3>
+            <p class="text-sm text-stone">Expédition de vos colis depuis le Cameroun vers la France.</p>
+          </div>
+        </div>
+
+        <div class="mb-14">
+          <h3 class="text-2xl font-display font-semibold mb-6" data-aos="fade-up">Tarifs</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="card card-body" data-aos="fade-up">
+              <span class="badge-trust mb-3">Tarif standard</span>
+              <p class="text-3xl font-display font-semibold text-chocolate-dark">9,90 €<span class="text-sm font-sans font-normal text-stone"> / kg</span></p>
+              <p class="text-xs text-stone mt-2">Catégorie : à préciser</p>
+            </div>
+            <div class="card card-body" data-aos="fade-up" data-aos-delay="50">
+              <span class="badge-trust mb-3">Dès 5 kg</span>
+              <p class="text-3xl font-display font-semibold text-chocolate-dark">9 €<span class="text-sm font-sans font-normal text-stone"> / kg</span></p>
+              <p class="text-xs text-stone mt-2">À partir de 5 kg</p>
+            </div>
+            <div class="card card-body" data-aos="fade-up" data-aos-delay="100">
+              <span class="badge-trust mb-3">Tarif spécifique</span>
+              <p class="text-3xl font-display font-semibold text-chocolate-dark">12,50 €<span class="text-sm font-sans font-normal text-stone"> / kg</span></p>
+              <p class="text-xs text-stone mt-2">Catégorie : à préciser</p>
+            </div>
+            <div class="card card-body" data-aos="fade-up">
+              <span class="badge-trust mb-3">Dès 5 kg — catégorie spécifique</span>
+              <p class="text-3xl font-display font-semibold text-chocolate-dark">13 €<span class="text-sm font-sans font-normal text-stone"> / kg</span></p>
+              <p class="text-xs text-stone mt-2">À partir de 5 kg</p>
+            </div>
+            <div class="card card-body" data-aos="fade-up" data-aos-delay="50">
+              <span class="badge-trust mb-3">Petits colis</span>
+              <p class="text-3xl font-display font-semibold text-chocolate-dark">20 €</p>
+              <p class="text-xs text-stone mt-2">Colis de moins de 2 kg — selon conditions</p>
+            </div>
+            <div class="card card-body bg-trust text-white" data-aos="fade-up" data-aos-delay="100">
+              <i data-lucide="info" class="w-6 h-6 mb-3"></i>
+              <p class="text-sm leading-relaxed">Les tarifs sont susceptibles d'être confirmés par l'entreprise avant expédition. Contactez-nous pour un devis précis.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-14">
+          <h3 class="text-2xl font-display font-semibold mb-6" data-aos="fade-up">Catégories de produits</h3>
+          <div class="flex flex-wrap gap-2" data-aos="fade-up">
+            <span class="badge bg-white text-chocolate border border-stone-medium">Vêtements</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Aliments secs</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Épices</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Tissus</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Chaussures</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Livres</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Objets traditionnels</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Produits spirituels</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Cosmétiques</span>
+            <span class="badge bg-white text-chocolate border border-stone-medium">Appareils &amp; objets de valeur (sur devis)</span>
+          </div>
+          <p class="text-sm text-stone mt-4 flex items-start gap-2" data-aos="fade-up">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-caramel shrink-0 mt-0.5"></i>
+            Certains produits sont soumis à des restrictions de transport. Vérifiez leur admissibilité avant l'expédition.
+          </p>
+        </div>
+
+        <div class="mb-14">
+          <h3 class="text-2xl font-display font-semibold mb-6" data-aos="fade-up">Comment expédier</h3>
+          <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <li class="card card-body" data-aos="fade-up"><span class="text-trust font-display text-2xl font-semibold">01</span><h4 class="font-bold mt-2 text-sm">Contactez-nous</h4><p class="text-xs text-stone mt-1">Par WhatsApp ou formulaire.</p></li>
+            <li class="card card-body" data-aos="fade-up" data-aos-delay="50"><span class="text-trust font-display text-2xl font-semibold">02</span><h4 class="font-bold mt-2 text-sm">Décrivez votre colis</h4><p class="text-xs text-stone mt-1">Nature, poids, destination.</p></li>
+            <li class="card card-body" data-aos="fade-up" data-aos-delay="100"><span class="text-trust font-display text-2xl font-semibold">03</span><h4 class="font-bold mt-2 text-sm">Tarifs</h4><p class="text-xs text-stone mt-1">Nous vous communiquons le tarif.</p></li>
+            <li class="card card-body" data-aos="fade-up" data-aos-delay="150"><span class="text-trust font-display text-2xl font-semibold">04</span><h4 class="font-bold mt-2 text-sm">Confirmation</h4><p class="text-xs text-stone mt-1">Modalités d'expédition validées.</p></li>
+            <li class="card card-body" data-aos="fade-up" data-aos-delay="200"><span class="text-trust font-display text-2xl font-semibold">05</span><h4 class="font-bold mt-2 text-sm">Remise du colis</h4><p class="text-xs text-stone mt-1">Organisation de la remise.</p></li>
+          </ol>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="card card-body" data-aos="fade-right">
+            <h3 class="text-xl font-bold mb-5 flex items-center gap-2.5"><i data-lucide="file-text" class="w-5 h-5 text-trust"></i> Demande de devis</h3>
+            <form id="quote-form" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="q-name" class="form-label">Nom et prénom *</label>
+                  <input id="q-name" name="name" type="text" class="form-input" required />
+                  <p class="form-error" data-error-for="q-name">Veuillez renseigner votre nom.</p>
+                </div>
+                <div>
+                  <label for="q-phone" class="form-label">Téléphone WhatsApp *</label>
+                  <input id="q-phone" name="phone" type="tel" class="form-input" required placeholder="Ex. +237 6XX XXX XXX" />
+                  <p class="form-error" data-error-for="q-phone">Numéro invalide.</p>
+                </div>
+                <div>
+                  <label for="q-from" class="form-label">Ville de départ *</label>
+                  <input id="q-from" name="from" type="text" class="form-input" required />
+                  <p class="form-error" data-error-for="q-from">Champ requis.</p>
+                </div>
+                <div>
+                  <label for="q-to" class="form-label">Ville d'arrivée *</label>
+                  <input id="q-to" name="to" type="text" class="form-input" required />
+                  <p class="form-error" data-error-for="q-to">Champ requis.</p>
+                </div>
+                <div>
+                  <label for="q-direction" class="form-label">Sens du transport *</label>
+                  <select id="q-direction" name="direction" class="form-select" required>
+                    <option value="">Choisir</option>
+                    <option value="France → Cameroun">France vers Cameroun</option>
+                    <option value="Cameroun → France">Cameroun vers France</option>
+                  </select>
+                  <p class="form-error" data-error-for="q-direction">Champ requis.</p>
+                </div>
+                <div>
+                  <label for="q-category" class="form-label">Catégorie de produit *</label>
+                  <select id="q-category" name="category" class="form-select" required>
+                    <option value="">Choisir</option>
+                    <option>Vêtements</option><option>Aliments secs</option><option>Épices</option>
+                    <option>Tissus</option><option>Chaussures</option><option>Livres</option>
+                    <option>Objets traditionnels</option><option>Produits spirituels</option>
+                    <option>Cosmétiques</option><option>Appareils et objets de valeur</option>
+                  </select>
+                  <p class="form-error" data-error-for="q-category">Champ requis.</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="q-weight" class="form-label">Poids estimé (kg) *</label>
+                  <input id="q-weight" name="weight" type="number" min="0.1" step="0.1" class="form-input" required />
+                  <p class="form-error" data-error-for="q-weight">Poids invalide.</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="q-desc" class="form-label">Description du colis</label>
+                  <textarea id="q-desc" name="description" class="form-textarea" placeholder="Décrivez brièvement le contenu de votre colis."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn-whatsapp w-full mt-5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Envoyer ma demande via WhatsApp
+              </button>
+              <p class="text-xs text-stone mt-3 text-center">Votre demande sera transmise via WhatsApp. Aucune donnée n'est sauvegardée sur ce site.</p>
+            </form>
+          </div>
+
+          <div class="card card-body bg-trust text-white" data-aos="fade-left">
+            <h3 class="text-xl font-bold mb-5 flex items-center gap-2.5"><i data-lucide="phone-call" class="w-5 h-5"></i> Contact TRUST EXPRESS</h3>
+            <ul class="space-y-5">
+              <li class="flex items-start gap-3">
+                <i data-lucide="phone" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <div><span class="block text-[11px] uppercase tracking-wider text-trust-light/70 mb-0.5">Cameroun</span><a href="tel:+237650415547" class="text-lg font-semibold hover:underline">650 415 547</a></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="phone" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <div><span class="block text-[11px] uppercase tracking-wider text-trust-light/70 mb-0.5">France</span><a href="tel:+33783614299" class="text-lg font-semibold hover:underline">+33 7 83 61 42 99</a></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="mail" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <div><span class="block text-[11px] uppercase tracking-wider text-trust-light/70 mb-0.5">Email</span><a href="mailto:jegotrust@gmail.com" class="font-semibold hover:underline break-all">jegotrust@gmail.com</a></div>
+              </li>
+            </ul>
+            <a href="https://wa.me/237650415547?text=Bonjour%20TRUST%20EXPRESS%2C%20je%20souhaite%20un%20devis%20pour%20un%20colis." target="_blank" rel="noopener" class="btn bg-white text-trust-dark hover:bg-trust-light w-full mt-6">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Discuter sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT (#contact) ============================ -->
+    <section id="contact" class="section">
+      <div class="container-site">
+        <div class="max-w-2xl mb-14" data-aos="fade-up">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title">Vous avez un projet ou un besoin particulier.</h2>
+          <p class="section-subtitle">Parlons de votre projet et trouvons ensemble la solution adaptée.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="card card-body" data-aos="fade-right">
+            <h3 class="text-xl font-bold mb-5 flex items-center gap-2.5"><i data-lucide="mail" class="w-5 h-5 text-caramel"></i> Formulaire de contact</h3>
+            <form id="contact-form" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="form-label">Nom et prénom *</label>
+                  <input id="c-name" name="name" type="text" class="form-input" required />
+                  <p class="form-error" data-error-for="c-name">Veuillez renseigner votre nom.</p>
+                </div>
+                <div>
+                  <label for="c-phone" class="form-label">Téléphone *</label>
+                  <input id="c-phone" name="phone" type="tel" class="form-input" required />
+                  <p class="form-error" data-error-for="c-phone">Numéro invalide.</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="c-email" class="form-label">Email</label>
+                  <input id="c-email" name="email" type="email" class="form-input" placeholder="Optionnel" />
+                  <p class="form-error" data-error-for="c-email">Email invalide.</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="c-subject" class="form-label">Sujet *</label>
+                  <input id="c-subject" name="subject" type="text" class="form-input" required />
+                  <p class="form-error" data-error-for="c-subject">Champ requis.</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="c-message" class="form-label">Message *</label>
+                  <textarea id="c-message" name="message" class="form-textarea" required></textarea>
+                  <p class="form-error" data-error-for="c-message">Veuillez écrire un message.</p>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary w-full mt-5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Envoyer via WhatsApp
+              </button>
+              <p class="text-xs text-stone mt-3 text-center">Votre demande sera transmise via WhatsApp. Aucune donnée n'est sauvegardée sur ce site.</p>
+            </form>
+          </div>
+
+          <div class="space-y-4" data-aos="fade-left">
+            <div class="card card-body">
+              <h3 class="text-lg font-bold mb-5">Coordonnées</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></span>
+                  <div><span class="block text-[11px] uppercase tracking-wider text-stone mb-0.5">Téléphone</span><a href="tel:+237650415547" class="font-semibold text-chocolate-dark hover:text-caramel">650 415 547</a></div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></span>
+                  <div><span class="block text-[11px] uppercase tracking-wider text-stone mb-0.5">Email</span><a href="mailto:jegotrust@gmail.com" class="font-semibold text-chocolate-dark hover:text-caramel break-all">jegotrust@gmail.com</a></div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-btn bg-caramel/10 text-caramel shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+                  <div><span class="block text-[11px] uppercase tracking-wider text-stone mb-0.5">Localisation</span><span class="font-semibold text-chocolate-dark">Biyemassi, Yaoundé</span></div>
+                </li>
+              </ul>
+            </div>
+            <div class="card card-body bg-trust text-white">
+              <h3 class="text-lg font-bold mb-2 flex items-center gap-2.5"><i data-lucide="message-circle" class="w-5 h-5"></i> Discutons sur WhatsApp</h3>
+              <p class="text-sm text-trust-light mb-4">Réponse rapide pour vos devis et informations.</p>
+              <a href="https://wa.me/237650415547?text=Bonjour%20ETS%20JEGO%20TRUST%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" class="btn bg-white text-trust-dark hover:bg-trust-light w-full">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Ouvrir WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA FINAL ============================ -->
+    <section class="section bg-chocolate-dark text-white">
+      <div class="container-site text-center max-w-3xl mx-auto" data-aos="zoom-in">
+        <h2 class="text-3xl md:text-4xl font-display font-semibold text-white mb-4 text-balance">Prêt à concrétiser votre projet.</h2>
+        <p class="text-stone-light/80 text-lg mb-9">Parlons de votre projet et trouvons ensemble la solution adaptée.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="#contact" class="btn-primary">
+            Contactez-nous
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/237650415547?text=Bonjour%20ETS%20JEGO%20TRUST%2C%20je%20souhaite%20discuter%20d'un%20projet." target="_blank" rel="noopener" class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark">
+            WhatsApp direct
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="bg-chocolate text-stone-light">
+    <div class="container-site py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <img src="images/trus-logo.webp" alt="Logo ETS JEGO TRUST" class="h-10 w-auto object-contain" />
+            <span class="font-display text-base font-semibold text-white tracking-tight">ETS JEGO TRUST</span>
+          </div>
+          <p class="text-sm leading-relaxed text-stone-light/75">Votre partenaire pour vos affaires, vos projets et vos solutions. Basé à Biyemassi, Yaoundé.</p>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold mb-5 text-xs uppercase tracking-luxe">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#accueil" class="hover:text-caramel-light transition-colors">Accueil</a></li>
+            <li><a href="#services" class="hover:text-caramel-light transition-colors">Nos services</a></li>
+            <li><a href="#a-propos" class="hover:text-caramel-light transition-colors">À propos</a></li>
+            <li><a href="#trust-express" class="hover:text-caramel-light transition-colors">TRUST EXPRESS</a></li>
+            <li><a href="#contact" class="hover:text-caramel-light transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold mb-5 text-xs uppercase tracking-luxe">Services</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#assistance" class="hover:text-caramel-light transition-colors">Assistance administrative</a></li>
+            <li><a href="#numerique" class="hover:text-caramel-light transition-colors">Solutions numériques</a></li>
+            <li><a href="#secteurs" class="hover:text-caramel-light transition-colors">Domaines sectoriels</a></li>
+            <li><a href="#trust-express" class="hover:text-caramel-light transition-colors">Transport international</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold mb-5 text-xs uppercase tracking-luxe">Contact</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-caramel-light shrink-0 mt-0.5"></i><a href="tel:+237650415547" class="hover:text-caramel-light transition-colors">650 415 547</a></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-caramel-light shrink-0 mt-0.5"></i><a href="tel:+33783614299" class="hover:text-caramel-light transition-colors">+33 7 83 61 42 99</a></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-caramel-light shrink-0 mt-0.5"></i><a href="mailto:jegotrust@gmail.com" class="hover:text-caramel-light transition-colors break-all">jegotrust@gmail.com</a></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-caramel-light shrink-0 mt-0.5"></i><span>Biyemassi, Yaoundé</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-light/60">
+        <p>&copy; <span id="copyright-year">2025</span> ETS JEGO TRUST. Tous droits réservés.</p>
+        <p class="flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          WhatsApp : <a href="https://wa.me/237650415547" target="_blank" rel="noopener" class="hover:text-caramel-light underline">650 415 547</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" type="button" aria-label="Retour en haut"
+          class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-caramel text-white shadow-card hover:bg-caramel-dark transition-all opacity-0 pointer-events-none translate-y-2">
+    <i data-lucide="arrow-up" class="w-5 h-5 mx-auto"></i>
+  </button>
+
+  <a href="https://wa.me/237650415547?text=Bonjour%20ETS%20JEGO%20TRUST%2C%20je%20souhaite%20des%20informations."
+     target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp"
+     class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-trust text-white shadow-card hover:bg-trust-dark transition-colors flex items-center justify-center">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    'use strict';
+
+    const WHATSAPP_NUMBER = '237650415547';
+    const $  = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+    function initIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function initAOS() {
+      if (typeof AOS === 'undefined') return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      AOS.init({ duration: reduceMotion ? 0 : 700, once: true, offset: 60, easing: 'ease-out-cubic', disable: reduceMotion });
+    }
+
+    function initStickyNavbar() {
+      const nav = $('#navbar');
+      if (!nav) return;
+      const onScroll = () => {
+        if (window.scrollY > 20) nav.classList.add('shadow-nav');
+        else nav.classList.remove('shadow-nav');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    function initMobileMenu() {
+      const burger = $('#burger');
+      const menu   = $('#mobile-menu');
+      if (!burger || !menu) return;
+      const toggle = (open) => {
+        const isOpen = open ?? menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        const icon = burger.querySelector('i');
+        if (icon) icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+        initIcons();
+      };
+      burger.addEventListener('click', () => toggle());
+      $$('[data-mobile-link]').forEach((link) => link.addEventListener('click', () => toggle(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
+      const svcToggle = $('[data-mobile-services-toggle]');
+      const svcPanel  = $('[data-mobile-services-panel]');
+      const chevron   = $('[data-mobile-chevron]');
+      if (svcToggle && svcPanel) {
+        svcToggle.addEventListener('click', () => {
+          const isOpen = svcPanel.classList.toggle('hidden');
+          svcToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (chevron) chevron.classList.toggle('rotate-180', !isOpen);
+        });
+      }
+    }
+
+    function initMegaMenu() {
+      const toggle = $('[data-mega-toggle]');
+      if (!toggle) return;
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+      });
+    }
+
+    function initActiveLink() {
+      const sections = ['accueil', 'services', 'a-propos', 'trust-express', 'contact'];
+      const links = $$('[data-nav]');
+      if (!links.length) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((l) => l.classList.toggle('nav-link-active', l.getAttribute('data-nav') === id));
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      sections.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    }
+
+    function initBackToTop() {
+      const btn = $('#back-to-top');
+      if (!btn) return;
+      const onScroll = () => {
+        const show = window.scrollY > 400;
+        btn.classList.toggle('opacity-0', !show);
+        btn.classList.toggle('pointer-events-none', !show);
+        btn.classList.toggle('translate-y-2', !show);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      onScroll();
+    }
+
+    function initCopyright() {
+      const el = $('#copyright-year');
+      if (el) el.textContent = String(new Date().getFullYear());
+    }
+
+    function buildWhatsAppLink(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function showError(id, show) {
+      const input = document.getElementById(id);
+      const err   = document.querySelector(`[data-error-for="${id}"]`);
+      if (input) input.classList.toggle('is-invalid', show);
+      if (err)   err.classList.toggle('hidden', !show);
+    }
+
+    function isValidPhone(value) { return /^[+\d][\d\s().-]{6,}$/.test(value.trim()); }
+    function isValidEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()); }
+
+    function initContactForm() {
+      const form = $('#contact-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name    = $('#c-name').value.trim();
+        const phone   = $('#c-phone').value.trim();
+        const email   = $('#c-email').value.trim();
+        const subject = $('#c-subject').value.trim();
+        const message = $('#c-message').value.trim();
+        let ok = true;
+        if (!name)                { showError('c-name', true); ok = false; } else showError('c-name', false);
+        if (!isValidPhone(phone)) { showError('c-phone', true); ok = false; } else showError('c-phone', false);
+        if (email && !isValidEmail(email)) { showError('c-email', true); ok = false; } else showError('c-email', false);
+        if (!subject)             { showError('c-subject', true); ok = false; } else showError('c-subject', false);
+        if (!message)             { showError('c-message', true); ok = false; } else showError('c-message', false);
+        if (!ok) return;
+        const waMessage = `Bonjour ETS JEGO TRUST,\n\nNom : ${name}\nTéléphone : ${phone}\n` +
+          (email ? `Email : ${email}\n` : '') + `Sujet : ${subject}\n\nMessage :\n${message}`;
+        window.open(buildWhatsAppLink(waMessage), '_blank', 'noopener');
+        form.reset();
+      });
+    }
+
+    function initQuoteForm() {
+      const form = $('#quote-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name      = $('#q-name').value.trim();
+        const phone     = $('#q-phone').value.trim();
+        const from      = $('#q-from').value.trim();
+        const to        = $('#q-to').value.trim();
+        const direction = $('#q-direction').value;
+        const category  = $('#q-category').value;
+        const weight    = $('#q-weight').value.trim();
+        const desc      = $('#q-desc').value.trim();
+        let ok = true;
+        if (!name)                { showError('q-name', true); ok = false; } else showError('q-name', false);
+        if (!isValidPhone(phone)) { showError('q-phone', true); ok = false; } else showError('q-phone', false);
+        if (!from)                { showError('q-from', true); ok = false; } else showError('q-from', false);
+        if (!to)                  { showError('q-to', true); ok = false; } else showError('q-to', false);
+        if (!direction)           { showError('q-direction', true); ok = false; } else showError('q-direction', false);
+        if (!category)            { showError('q-category', true); ok = false; } else showError('q-category', false);
+        if (!weight || Number(weight) <= 0) { showError('q-weight', true); ok = false; } else showError('q-weight', false);
+        if (!ok) return;
+        const waMessage = `Bonjour TRUST EXPRESS,\n\nDemande de devis :\nNom : ${name}\nTéléphone WhatsApp : ${phone}\n` +
+          `Ville de départ : ${from}\nVille d'arrivée : ${to}\nSens du transport : ${direction}\n` +
+          `Catégorie : ${category}\nPoids estimé : ${weight} kg\n` + (desc ? `Description : ${desc}\n` : '') +
+          `\nMerci de me communiquer les tarifs et modalités.`;
+        window.open(buildWhatsAppLink(waMessage), '_blank', 'noopener');
+        form.reset();
+      });
+    }
+
+    function initSmoothAnchors() {
+      $$('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href');
+          if (!id || id === '#' || id.length < 2) return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initIcons();
+      initAOS();
+      initStickyNavbar();
+      initMobileMenu();
+      initMegaMenu();
+      initActiveLink();
+      initBackToTop();
+      initCopyright();
+      initContactForm();
+      initQuoteForm();
+      initSmoothAnchors();
+    });
+  </script>
+</body>
+</html>
