@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <title>ETS JEGO TRUST — Votre partenaire pour vos affaires, vos projets et vos solutions</title>
   <meta name="description"
@@ -63,6 +63,16 @@
   <style type="text/tailwindcss">
     @layer base {
       body { @apply bg-white text-chocolate-dark font-sans antialiased overflow-x-hidden; }
+      /* Blocage réel du scroll arrière-plan (iOS) quand l'onboarding est ouvert */
+      body.onboarding-open {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
       h1, h2, h3 { @apply font-display text-chocolate-dark tracking-tight; }
       h4, h5, h6 { @apply font-sans font-bold text-chocolate-dark; }
       [id] { scroll-margin-top: 6rem; }
@@ -114,7 +124,7 @@
       .view.active { @apply block; animation: fadeIn 0.35s ease-out; }
       @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-      /* ===== Onboarding statique (attente du clic utilisateur) ===== */
+      /* ===== Onboarding 100 % statique (desktop / tablette / mobile) ===== */
       #onboarding {
         @apply fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto overflow-x-hidden;
         min-height: 100dvh;
@@ -122,6 +132,8 @@
           calc(env(safe-area-inset-top, 0px) + 1rem)
           1rem
           calc(env(safe-area-inset-bottom, 0px) + 1rem);
+        touch-action: pan-y;
+        overscroll-behavior: contain;
       }
       #onboarding.is-hidden { display: none; }
       .onboarding-bg {
@@ -145,9 +157,7 @@
         margin: auto;
       }
 
-      .onboarding-brand {
-        @apply flex items-center justify-center gap-3 mb-2;
-      }
+      .onboarding-brand { @apply flex items-center justify-center gap-3 mb-2; }
       .onboarding-brand-line { @apply block h-px bg-caramel-light/70; width: clamp(1.5rem, 6vw, 4rem); }
       .onboarding-brand-name {
         @apply font-display font-bold text-white uppercase whitespace-nowrap;
@@ -247,7 +257,7 @@
 <body>
 
   <!-- =========================================================
-       ONBOARDING STATIQUE — clic sur le bouton → page d'accueil
+       ONBOARDING STATIQUE — 1 clic sur « Accéder au site »
        ========================================================= -->
   <div id="onboarding" role="dialog" aria-modal="true" aria-label="Bienvenue chez ETS JEGO TRUST">
     <div class="onboarding-bg" aria-hidden="true"></div>
@@ -261,7 +271,7 @@
       <p class="onboarding-tagline">L'excellence discrète au service de vos ambitions</p>
 
       <div class="onboarding-frame">
-        <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=900&q=80"
+        <img src="images/picture.jpg"
           alt="Homme d'affaires camerounais souriant, agent ETS JEGO TRUST" class="onboarding-image" loading="eager" />
         <div class="onboarding-frame-overlay" aria-hidden="true"></div>
       </div>
@@ -280,11 +290,11 @@
       </p>
 
       <button type="button" id="onboarding-enter" class="btn-primary onboarding-cta">
-        Découvrir l'expérience ETS JEGO TRUST
+        Accéder au site
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
 
-      <p class="onboarding-hint">Cliquez sur le bouton ci-dessus pour entrer.</p>
+      <p class="onboarding-hint">Cliquez sur « Accéder au site » pour entrer.</p>
     </div>
   </div>
 
@@ -442,7 +452,7 @@
       <div class="relative bg-chocolate-dark text-white overflow-hidden">
         <div class="absolute inset-0" aria-hidden="true">
           <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=70"
-            alt="" class="w-full h-full object-cover opacity-1" loading="eager" />
+            alt="" class="w-full h-full object-cover opacity-40" loading="eager" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-br from-chocolate-dark via-chocolate-dark/95 to-chocolate/85"
           aria-hidden="true"></div>
@@ -1351,7 +1361,7 @@
       AOS.init({ duration: reduceMotion ? 0 : 600, once: true, offset: 50, easing: 'ease-out-cubic', disable: reduceMotion });
     }
 
-    /* ---------- Onboarding statique ---------- */
+    /* ---------- Onboarding 100 % statique (desktop / tablette / mobile) ---------- */
     function initOnboarding() {
       const onboarding = $('#onboarding');
       const enterBtn = $('#onboarding-enter');
@@ -1361,19 +1371,20 @@
       try { seen = sessionStorage.getItem('ejt-onboarding-seen') === '1'; } catch { }
       if (seen) { onboarding.remove(); return; }
 
-      document.body.classList.add('overflow-hidden');
+      // Blocage réel du scroll arrière-plan (iOS inclus)
+      document.body.classList.add('onboarding-open');
 
-      const enterSite = () => {
-        onboarding.classList.add('is-hidden');
-        try { sessionStorage.setItem('ejt-onboarding-seen', '1'); } catch { }
-        document.body.classList.remove('overflow-hidden');
-        setTimeout(() => {
-          if (onboarding.parentNode) onboarding.remove();
-          if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
-        }, 50);
-      };
-
-      if (enterBtn) enterBtn.addEventListener('click', enterSite);
+      if (enterBtn) {
+        enterBtn.addEventListener('click', () => {
+          onboarding.classList.add('is-hidden');
+          try { sessionStorage.setItem('ejt-onboarding-seen', '1'); } catch { }
+          document.body.classList.remove('onboarding-open');
+          setTimeout(() => {
+            if (onboarding.parentNode) onboarding.remove();
+            if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
+          }, 50);
+        });
+      }
     }
 
     function showView(viewName, arg) {
