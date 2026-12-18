@@ -63,7 +63,7 @@
   <style type="text/tailwindcss">
     @layer base {
       body { @apply bg-white text-chocolate-dark font-sans antialiased overflow-x-hidden; }
-      /* Blocage réel du scroll arrière-plan (iOS) quand l'onboarding est ouvert */
+      /* Blocage total du scroll arrière-plan + masquage du contenu sous-jacent quand l'onboarding est ouvert */
       body.onboarding-open {
         position: fixed;
         top: 0;
@@ -72,6 +72,10 @@
         height: 100%;
         overflow: hidden;
         -webkit-overflow-scrolling: touch;
+      }
+      body.onboarding-open > *:not(#onboarding) {
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
       h1, h2, h3 { @apply font-display text-chocolate-dark tracking-tight; }
       h4, h5, h6 { @apply font-sans font-bold text-chocolate-dark; }
@@ -124,20 +128,31 @@
       .view.active { @apply block; animation: fadeIn 0.35s ease-out; }
       @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-      /* ===== Onboarding 100 % statique (desktop / tablette / mobile) ===== */
+      /* ===== Onboarding 100 % statique, plein écran, z-index 9999 ===== */
       #onboarding {
-        @apply fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto overflow-x-hidden;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-y: auto;
+        overflow-x: hidden;
         min-height: 100dvh;
+        width: 100vw;
+        height: 100dvh;
         padding:
           calc(env(safe-area-inset-top, 0px) + 1rem)
           1rem
           calc(env(safe-area-inset-bottom, 0px) + 1rem);
         touch-action: pan-y;
         overscroll-behavior: contain;
+        background: #2c1b16;
       }
       #onboarding.is-hidden { display: none; }
       .onboarding-bg {
-        @apply absolute inset-0;
+        position: absolute;
+        inset: 0;
         background:
           radial-gradient(ellipse at 20% 10%, rgba(161,98,69,0.35), transparent 55%),
           radial-gradient(ellipse at 80% 90%, rgba(107,74,62,0.45), transparent 55%),
@@ -145,15 +160,23 @@
       }
       .onboarding-bg::after {
         content: '';
-        @apply absolute inset-0 pointer-events-none;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
         background-image:
           linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
           linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
         background-size: 48px 48px;
       }
       .onboarding-content {
-        @apply relative z-10 flex flex-col items-center text-center w-full;
-        max-width: min(92vw, 44rem);
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: min(96vw, 56rem);
         margin: auto;
       }
 
@@ -161,34 +184,35 @@
       .onboarding-brand-line { @apply block h-px bg-caramel-light/70; width: clamp(1.5rem, 6vw, 4rem); }
       .onboarding-brand-name {
         @apply font-display font-bold text-white uppercase whitespace-nowrap;
-        font-size: clamp(1.05rem, 0.9rem + 1.6vw, 2rem);
+        font-size: clamp(1.15rem, 0.9rem + 1.8vw, 2.4rem);
         letter-spacing: clamp(0.08em, 0.5vw, 0.18em);
         text-shadow: 0 2px 20px rgba(0,0,0,0.35);
       }
       .onboarding-tagline {
         @apply uppercase text-caramel-light/90;
-        font-size: clamp(0.62rem, 0.55rem + 0.5vw, 0.85rem);
+        font-size: clamp(0.68rem, 0.58rem + 0.55vw, 0.95rem);
         letter-spacing: 0.18em;
-        margin-bottom: clamp(1rem, 3vmin, 2.25rem);
+        margin-bottom: clamp(0.9rem, 2.4vmin, 1.75rem);
       }
 
+      /* Image TRÈS agrandie : jusqu'à ~512 px sur desktop */
       .onboarding-frame {
         position: relative;
-        width: clamp(8.5rem, 32vmin, 15rem);
+        width: clamp(16rem, 58vmin, 32rem);
         aspect-ratio: 1 / 1;
-        margin-bottom: clamp(0.9rem, 2.4vmin, 1.5rem);
+        margin-bottom: clamp(0.8rem, 2vmin, 1.4rem);
         border-radius: 9999px;
-        padding: 4px;
+        padding: 5px;
         background: linear-gradient(135deg, #C08A6E 0%, #A16245 45%, #6B4A3E 100%);
         box-shadow:
           0 0 0 1px rgba(255,255,255,0.08),
-          0 20px 50px rgba(0,0,0,0.45),
-          0 0 60px rgba(161,98,69,0.35);
+          0 24px 60px rgba(0,0,0,0.5),
+          0 0 80px rgba(161,98,69,0.4);
       }
       .onboarding-image {
         @apply w-full h-full object-cover;
         border-radius: 9999px;
-        border: 4px solid #292524;
+        border: 5px solid #292524;
       }
       .onboarding-frame-overlay {
         @apply absolute inset-0 pointer-events-none;
@@ -201,50 +225,53 @@
         font-family: "Playfair Display", Georgia, serif;
         font-weight: 600;
         font-style: italic;
-        font-size: clamp(0.85rem, 0.8rem + 0.5vw, 1.15rem);
+        font-size: clamp(0.95rem, 0.85rem + 0.6vw, 1.3rem);
         letter-spacing: 0.08em;
-        margin-bottom: clamp(0.6rem, 1.6vmin, 1rem);
+        margin-bottom: clamp(0.5rem, 1.4vmin, 0.9rem);
         text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
       }
 
       .onboarding-title {
         @apply font-display font-semibold text-white leading-[1.12] text-balance;
-        font-size: clamp(1.5rem, 1.1rem + 2.6vw, 2.9rem);
+        font-size: clamp(1.55rem, 1.1rem + 2.8vw, 3.1rem);
         margin-bottom: clamp(0.6rem, 1.8vmin, 1.1rem);
       }
       .onboarding-desc {
         @apply text-stone-light/85 leading-relaxed;
-        font-size: clamp(0.85rem, 0.78rem + 0.55vw, 1.1rem);
-        max-width: 36rem;
-        margin: 0 auto clamp(1.25rem, 3vmin, 2.25rem);
+        font-size: clamp(0.9rem, 0.8rem + 0.6vw, 1.15rem);
+        max-width: 38rem;
+        margin: 0 auto clamp(1.1rem, 2.6vmin, 2rem);
       }
       .onboarding-cta {
         @apply btn-primary;
-        padding: clamp(0.7rem, 2vmin, 0.95rem) clamp(1.5rem, 4vmin, 2.25rem);
-        font-size: clamp(0.85rem, 0.8rem + 0.4vw, 1.05rem);
+        padding: clamp(0.75rem, 2vmin, 1rem) clamp(1.6rem, 4vmin, 2.4rem);
+        font-size: clamp(0.9rem, 0.85rem + 0.45vw, 1.1rem);
       }
       .onboarding-hint {
         @apply text-stone-light/50 tracking-wide mt-3;
-        font-size: clamp(0.6rem, 0.55rem + 0.3vw, 0.75rem);
+        font-size: clamp(0.62rem, 0.56rem + 0.32vw, 0.78rem);
       }
 
-      @media (max-height: 700px) {
-        .onboarding-frame { width: clamp(7rem, 26vmin, 12rem); margin-bottom: 0.75rem; }
-        .onboarding-tagline { margin-bottom: 0.75rem; }
-        .onboarding-desc { margin-bottom: 1rem; }
+      /* Petits écrans en hauteur */
+      @media (max-height: 820px) {
+        .onboarding-frame { width: clamp(13rem, 46vmin, 22rem); margin-bottom: 0.7rem; }
+        .onboarding-tagline { margin-bottom: 0.7rem; }
+        .onboarding-desc { margin-bottom: 0.9rem; }
       }
-      @media (max-height: 560px) {
+      @media (max-height: 660px) {
         .onboarding-tagline, .onboarding-hint { display: none; }
-        .onboarding-frame { width: clamp(5rem, 18vmin, 9rem); }
+        .onboarding-frame { width: clamp(9rem, 34vmin, 15rem); }
         .onboarding-content { gap: 0.35rem; }
         .onboarding-title { font-size: clamp(1.2rem, 1rem + 1.8vw, 1.9rem); }
       }
-      @media (max-height: 440px) {
+      @media (max-height: 500px) {
         .onboarding-agent-label { display: none; }
         .onboarding-desc { display: none; }
+        .onboarding-frame { width: clamp(6.5rem, 26vmin, 11rem); }
       }
       @media (min-width: 1600px) {
-        .onboarding-content { max-width: 50rem; }
+        .onboarding-content { max-width: 62rem; }
+        .onboarding-frame { width: clamp(19rem, 50vmin, 36rem); }
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -257,7 +284,7 @@
 <body>
 
   <!-- =========================================================
-       ONBOARDING STATIQUE — 1 clic sur « Accéder au site »
+       ONBOARDING STATIQUE PLEIN ÉCRAN — recouvre totalement la page
        ========================================================= -->
   <div id="onboarding" role="dialog" aria-modal="true" aria-label="Bienvenue chez ETS JEGO TRUST">
     <div class="onboarding-bg" aria-hidden="true"></div>
@@ -271,23 +298,22 @@
       <p class="onboarding-tagline">L'excellence discrète au service de vos ambitions</p>
 
       <div class="onboarding-frame">
-        <img src="images/picture.jpg"
-          alt="Homme d'affaires camerounais souriant, agent ETS JEGO TRUST" class="onboarding-image" loading="eager" />
+        <img src="images/picture.jpg" alt="Homme d'affaires camerounais souriant, agent ETS JEGO TRUST"
+          class="onboarding-image" loading="eager" />
         <div class="onboarding-frame-overlay" aria-hidden="true"></div>
       </div>
 
       <p class="onboarding-agent-label">Votre agent d'affaires</p>
 
       <h1 class="onboarding-title">
-        Vos ambitions trouvent<br />
-        <span class="text-caramel-light">leur meilleur allié.</span>
+        La confiance a dorénavant un visage.
       </h1>
 
-      <p class="onboarding-desc">
+      <!-- <p class="onboarding-desc">
         Un partenaire engagé à vos côtés pour transformer chaque démarche en victoire&nbsp;: administratif,
         commercial, immobilier, numérique et transport France ↔ Cameroun. Vous avancez, nous orchestrons&nbsp;—
         avec exigence et discrétion.
-      </p>
+      </p> -->
 
       <button type="button" id="onboarding-enter" class="btn-primary onboarding-cta">
         Accéder au site
@@ -452,7 +478,7 @@
       <div class="relative bg-chocolate-dark text-white overflow-hidden">
         <div class="absolute inset-0" aria-hidden="true">
           <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=70"
-            alt="" class="w-full h-full object-cover opacity-40" loading="eager" />
+            alt="" class="w-full h-full object-cover opacity-1" loading="eager" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-br from-chocolate-dark via-chocolate-dark/95 to-chocolate/85"
           aria-hidden="true"></div>
@@ -542,6 +568,7 @@
         </div>
       </section>
 
+      <!-- ============================ TÉMOIGNAGES ============================ -->
       <section class="section section-alt">
         <div class="container-site">
           <div class="max-w-2xl mb-10" data-aos="fade-up">
@@ -549,43 +576,182 @@
             <h2 class="section-title">Des partenaires qui nous accordent leur confiance.</h2>
           </div>
 
+          <!-- ⚠️ TÉMOIGNAGES FICTIFS À REMPLACER PAR DE VRAIS TÉMOIGNAGES CLIENTS -->
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <!-- Témoignage 1 -->
             <div class="card card-accent card-body" data-aos="fade-up">
               <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
-              <p class="text-sm text-stone leading-relaxed italic mb-4">« Témoignage à compléter. »</p>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« ETS JEGO TRUST a pris en charge toutes mes
+                démarches administratives avec une rigueur remarquable. Un gain de temps considérable et un suivi
+                irréprochable. »</p>
               <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-full bg-stone-light flex items-center justify-center"><i
-                    data-lucide="user" class="w-5 h-5 text-stone"></i></span>
+                <img src="images/pic1.jpeg"
+                  alt="Ange Mballa" class="w-12 h-12 rounded-full object-cover border-2 border-caramel/30"
+                  loading="lazy" />
                 <div>
-                  <div class="font-semibold text-sm text-chocolate-dark">Nom à compléter</div>
-                  <div class="text-xs text-stone">Fonction / entreprise</div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Ange Mballa</div>
+                  <div class="text-xs text-stone">Entrepreneur, Yaoundé</div>
                 </div>
               </div>
             </div>
+
+            <!-- Témoignage 2 -->
             <div class="card card-accent card-body" data-aos="fade-up" data-aos-delay="50">
               <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
-              <p class="text-sm text-stone leading-relaxed italic mb-4">« Témoignage à compléter. »</p>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« Pour mes envois de colis entre la France et le
+                Cameroun, TRUST EXPRESS est devenu mon partenaire de confiance. Sérieux, réactif et toujours à l'écoute.
+                »</p>
               <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-full bg-stone-light flex items-center justify-center"><i
-                    data-lucide="user" class="w-5 h-5 text-stone"></i></span>
+                <img src="images/pic2.jpeg"
+                  alt="Sandrine Ngo" class="w-12 h-12 rounded-full object-cover border-2 border-trust/30"
+                  loading="lazy" />
                 <div>
-                  <div class="font-semibold text-sm text-chocolate-dark">Nom à compléter</div>
-                  <div class="text-xs text-stone">Fonction / entreprise</div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Sandrine Ngo</div>
+                  <div class="text-xs text-stone">Cliente TRUST EXPRESS, Douala</div>
                 </div>
               </div>
             </div>
+
+            <!-- Témoignage 3 -->
             <div class="card card-accent card-body" data-aos="fade-up" data-aos-delay="100">
               <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
-              <p class="text-sm text-stone leading-relaxed italic mb-4">« Témoignage à compléter. »</p>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« Leur équipe numérique a conçu un site web sur
+                mesure pour mon activité. Le résultat dépasse mes attentes et a transformé ma présence en ligne. »</p>
               <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-full bg-stone-light flex items-center justify-center"><i
-                    data-lucide="user" class="w-5 h-5 text-stone"></i></span>
+                <img src="images/pic.jpeg"
+                  alt="Patrick Tchoumi" class="w-12 h-12 rounded-full object-cover border-2 border-caramel/30"
+                  loading="lazy" />
                 <div>
-                  <div class="font-semibold text-sm text-chocolate-dark">Nom à compléter</div>
-                  <div class="text-xs text-stone">Fonction / entreprise</div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Patrick Tchoumi</div>
+                  <div class="text-xs text-stone">Gérant d'entreprise, Biyemassi</div>
                 </div>
               </div>
             </div>
+
+            <!-- Témoignage 4 -->
+            <div class="card card-accent card-body" data-aos="fade-up">
+              <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« Accompagnement clair et professionnel dans mon
+                projet immobilier. Chaque étape a été expliquée avec transparence et rigueur. »</p>
+              <div class="flex items-center gap-3">
+                <img src="images/pic6.jpeg"
+                  alt="Clarisse Fotso" class="w-12 h-12 rounded-full object-cover border-2 border-caramel/30"
+                  loading="lazy" />
+                <div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Clarisse Fotso</div>
+                  <div class="text-xs text-stone">Investisseuse, Yaoundé</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Témoignage 5 -->
+            <div class="card card-accent card-body" data-aos="fade-up" data-aos-delay="50">
+              <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« J'ai fait appel à eux pour la gestion de mon
+                projet de A à Z. Résultat impeccable, dans les délais et avec un suivi constant. »</p>
+              <div class="flex items-center gap-3">
+                <img src="images/pic3.jpeg"
+                  alt="Landry Kamga" class="w-12 h-12 rounded-full object-cover border-2 border-caramel/30"
+                  loading="lazy" />
+                <div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Landry Kamga</div>
+                  <div class="text-xs text-stone">Consultant, Douala</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Témoignage 6 -->
+            <div class="card card-accent card-body" data-aos="fade-up" data-aos-delay="100">
+              <i data-lucide="quote" class="w-6 h-6 text-caramel/70 mb-3"></i>
+              <p class="text-sm text-stone leading-relaxed italic mb-4">« Une équipe à l'écoute et une réactivité
+                exceptionnelle. Je recommande ETS JEGO TRUST sans hésitation à toute personne cherchant un partenaire
+                fiable. »</p>
+              <div class="flex items-center gap-3">
+                <img src="images/pic5.jpeg"
+                  alt="Nadia Mbarga" class="w-12 h-12 rounded-full object-cover border-2 border-caramel/30"
+                  loading="lazy" />
+                <div>
+                  <div class="font-semibold text-sm text-chocolate-dark">Nadia Mbarga</div>
+                  <div class="text-xs text-stone">Cheffe d'entreprise, Yaoundé</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+              <!-- ============================ SECTION EXPLOSIVE : TEXTE À GAUCHE / IMAGE À DROITE ============================ -->
+      <section class="relative overflow-hidden">
+        <!-- Background-image avec overlay chocolat -->
+        <div class="absolute inset-0" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+            alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-chocolate-dark via-chocolate-dark/95 to-chocolate/80" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(161,98,69,0.3),transparent_60%)]" aria-hidden="true"></div>
+
+        <div class="container-site relative py-20 md:py-28">
+          <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <!-- COLONNE GAUCHE : TEXTE -->
+            <div class="text-white" data-aos="fade-right">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-luxe text-caramel-light mb-6 backdrop-blur-sm">
+                Votre partenaire stratégique
+              </span>
+
+              <h2 class="text-4xl sm:text-5xl lg:text-6xl font-display font-semibold text-white leading-[1.08] text-balance mb-6">
+                Vos ambitions.<br />
+                <span class="text-caramel-light">Notre mission.</span>
+              </h2>
+
+              <p class="text-stone-light/85 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+                De la première formalité au dernier détail, nous orchestrons vos démarches, vos affaires, votre logistique et votre présence digitale. Un partenaire unique, une exigence constante.
+              </p>
+
+              <ul class="space-y-3 mb-9">
+                <li class="flex items-start gap-3 text-sm md:text-base text-stone-light/90">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-caramel-light shrink-0 mt-0.5"></i>
+                  <span>Un interlocuteur dédié pour chaque projet</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm md:text-base text-stone-light/90">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-caramel-light shrink-0 mt-0.5"></i>
+                  <span>Devis clair et détaillé sous 24 h</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm md:text-base text-stone-light/90">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-caramel-light shrink-0 mt-0.5"></i>
+                  <span>Accompagnement de A à Z, sans intermédiaire</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" class="btn-primary text-base px-7 py-3.5" data-view-link="contact">
+                  Discuter de votre projet
+                  <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <button type="button" class="btn-outline border-white/50 text-white hover:bg-white hover:text-chocolate-dark text-base px-7 py-3.5" data-view-link="services">
+                  Voir nos services
+                </button>
+              </div>
+            </div>
+
+            <!-- COLONNE DROITE : IMAGE -->
+            <div class="relative" data-aos="fade-left">
+              <!-- Halo derrière l'image -->
+              <div class="absolute -inset-4 bg-caramel/20 rounded-card blur-2xl -z-10"></div>
+              <!-- Cadre image -->
+              <div class="relative rounded-card overflow-hidden shadow-card border border-white/20">
+                <img src="images/ambi3.jpeg"
+                  alt="Équipe ETS JEGO TRUST en réunion de travail"
+                  class="w-full h-[400px] md:h-[500px] object-cover" loading="lazy" />
+                <!-- Overlay subtil bas de cadre -->
+                <div class="absolute inset-0 bg-gradient-to-t from-chocolate-dark/70 via-transparent to-transparent"></div>
+             
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -1361,7 +1527,7 @@
       AOS.init({ duration: reduceMotion ? 0 : 600, once: true, offset: 50, easing: 'ease-out-cubic', disable: reduceMotion });
     }
 
-    /* ---------- Onboarding 100 % statique (desktop / tablette / mobile) ---------- */
+    /* ---------- Onboarding 100 % statique, plein écran ---------- */
     function initOnboarding() {
       const onboarding = $('#onboarding');
       const enterBtn = $('#onboarding-enter');
@@ -1371,7 +1537,7 @@
       try { seen = sessionStorage.getItem('ejt-onboarding-seen') === '1'; } catch { }
       if (seen) { onboarding.remove(); return; }
 
-      // Blocage réel du scroll arrière-plan (iOS inclus)
+      // Blocage total : scroll + masquage du contenu sous-jacent
       document.body.classList.add('onboarding-open');
 
       if (enterBtn) {
