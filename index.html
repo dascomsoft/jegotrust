@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,6 +44,7 @@
           fontFamily: {
             sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
             display: ['"Playfair Display"', 'Georgia', 'serif'],
+            nunito: ['"Nunito"', '"Nunito Sans"', 'system-ui', 'sans-serif'],
           },
           borderRadius: { card: '0.875rem', btn: '0.5rem' },
           boxShadow: {
@@ -129,9 +130,9 @@
 
       /* =========================================================
          ONBOARDING — PALETTE BLANC CASSÉ UNIQUEMENT
-         UN SEUL background-image : images/portrait.png
-         Desktop : gauche nette / droite floutée + contenu
-         Mobile  : image nette en HAUT (zone dédiée) / contenu en BAS
+         Desktop : images/portrait.png
+         Mobile + Tablette : images/mobile-picture.png
+         Police : Nunito
          ========================================================= */
       #onboarding {
         position: fixed;
@@ -142,10 +143,11 @@
         width: 100vw;
         height: 100dvh;
         background: #F3EFE8;
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
       #onboarding.is-hidden { display: none; }
 
-      /* Couche 1 : image NETTE */
+      /* Fond net : portrait.png (desktop) */
       .onboarding-bg-clear {
         position: absolute;
         inset: 0;
@@ -156,7 +158,7 @@
         background-repeat: no-repeat;
       }
 
-      /* Couche 2 : même image FLOUTÉE (visible à droite sur desktop) */
+      /* Fond flouté : portrait.png (desktop) */
       .onboarding-bg-blur {
         position: absolute;
         inset: 0;
@@ -172,7 +174,6 @@
         pointer-events: none;
       }
 
-      /* Couche 3 : voile blanc cassé à droite (desktop) */
       .onboarding-wash {
         position: absolute;
         inset: 0;
@@ -183,12 +184,11 @@
           rgba(243, 239, 232, 0.00) 38%,
           rgba(243, 239, 232, 0.72) 52%,
           rgba(243, 239, 232, 0.90) 70%,
-          rgba(243, 239, 232, 0.95) 1%
+          rgba(243, 239, 232, 0.95) 100%
         );
         pointer-events: none;
       }
 
-      /* ===== Grille de contenu (desktop par défaut) ===== */
       .onboarding-grid {
         position: relative;
         z-index: 3;
@@ -225,12 +225,16 @@
         margin-left: auto;
         text-align: left;
         color: #1C1C1C;
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
 
       /* =========================================================
-         MOBILE (< 900px) : image en HAUT (zone dédiée) + contenu en BAS
+         MOBILE + TABLETTE (< 900px)
+         Image dédiée : images/mobile-picture.png
          ========================================================= */
-      @media (max-width: 899px) {
+
+
+           @media (max-width: 899px) {
         .onboarding-grid {
           display: flex;
           flex-direction: column;
@@ -243,40 +247,41 @@
           overflow: hidden;
         }
 
-        /* IMAGE NETTE : zone dédiée en haut (58% de la hauteur) */
+        /* Image dédiée mobile/tablette (hauteur conservée à 58%) */
         .onboarding-bg-clear {
           inset: 0 0 auto 0;
           height: 58dvh;
+          background-image: url('images/mobile-picture.png');
           background-size: cover;
           background-position: center top;
+          background-repeat: no-repeat;
           background-color: #EDE6DB;
         }
 
-        /* Couche floutée masquée sur mobile */
         .onboarding-bg-blur { display: none; }
 
-        /* Voile : fondu bas de l'image vers le blanc cassé */
+        /* Voile : blanc cassé opaque dès 40% → tout le texte repose sur du blanc cassé */
         .onboarding-wash {
           inset: 0;
           background: linear-gradient(
             to bottom,
             rgba(243, 239, 232, 0.00) 0%,
-            rgba(243, 239, 232, 0.00) 45%,
-            rgba(243, 239, 232, 0.55) 55%,
-            rgba(243, 239, 232, 0.95) 65%,
-            #F3EFE8 72%,
+            rgba(243, 239, 232, 0.00) 30%,
+            rgba(243, 239, 232, 0.65) 38%,
+            rgba(243, 239, 232, 0.95) 43%,
+            #F3EFE8 46%,
             #F3EFE8 100%
           );
         }
 
         .onboarding-left { display: none; }
 
-        /* Contenu : moitié basse, scrollable */
+        /* Panneau de contenu : fond blanc cassé opaque qui prolonge le fond */
         .onboarding-right {
           margin: 0;
           align-items: flex-start;
           text-align: left;
-          background: transparent;
+          background: #F3EFE8;
           border-radius: 0;
           padding: 0.9rem 1.15rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
           max-width: 100%;
@@ -287,58 +292,77 @@
           overflow-y: auto;
           max-height: 58dvh;
           -webkit-overflow-scrolling: touch;
+          /* Léger fondu du haut pour raccorder avec le voile */
+          border-top: 1px solid rgba(28, 28, 28, 0.06);
+        }
+
+        /* Contraste renforcé sur mobile */
+        .ob-title {
+          color: #0F172A;
+        }
+        .ob-desc {
+          color: #1F2937;
+          font-weight: 500;
+        }
+        .ob-desc strong {
+          color: #0F172A;
+          font-weight: 800;
+        }
+        .ob-brand-name {
+          color: #0F172A;
+        }
+        .ob-tagline {
+          color: #374151;
+          font-weight: 600;
+        }
+        .ob-service {
+          color: #0F172A;
+          background: #FFFFFF;
+          border-color: rgba(15, 23, 42, 0.12);
         }
       }
 
+
       /* ===== Marque ===== */
-      .ob-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 0.55rem;
-      }
-      .ob-brand-line {
-        display: block;
-        height: 1px;
-        width: clamp(1.25rem, 5vw, 3.25rem);
-        background: rgba(28, 28, 28, 0.35);
-      }
+      .ob-brand { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; }
+      .ob-brand-line { display: block; height: 1px; width: clamp(1.25rem, 5vw, 3.25rem); background: rgba(28, 28, 28, 0.35); }
       .ob-brand-name {
-        font-family: "Playfair Display", Georgia, serif;
-        font-weight: 700;
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+        font-weight: 800;
         text-transform: uppercase;
         color: #1C1C1C;
         white-space: nowrap;
-        font-size: clamp(1rem, 0.85rem + 1.4vw, 2rem);
+        font-size: clamp(1rem, 0.85rem + 1.4vw, 1.9rem);
         letter-spacing: clamp(0.08em, 0.5vw, 0.18em);
       }
       .ob-tagline {
         text-transform: uppercase;
         color: rgba(28, 28, 28, 0.62);
-        font-size: clamp(0.56rem, 0.5rem + 0.42vw, 0.85rem);
+        font-size: clamp(0.56rem, 0.5rem + 0.42vw, 0.82rem);
         letter-spacing: 0.16em;
         margin-bottom: clamp(0.6rem, 1.8vmin, 1.4rem);
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
 
       .ob-title {
-        font-family: "Playfair Display", Georgia, serif;
-        font-weight: 600;
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+        font-weight: 800;
         color: #141414;
-        line-height: 1.14;
-        font-size: clamp(1.2rem, 1rem + 1.9vw, 2.65rem);
+        line-height: 1.18;
+        font-size: clamp(1.2rem, 1rem + 1.9vw, 2.4rem);
         margin-bottom: clamp(0.4rem, 1.2vmin, 0.85rem);
         text-wrap: balance;
       }
       .ob-desc {
         color: rgba(28, 28, 28, 0.78);
         line-height: 1.55;
-        font-size: clamp(0.74rem, 0.7rem + 0.4vw, 1.02rem);
+        font-size: clamp(0.74rem, 0.7rem + 0.4vw, 1rem);
         max-width: 34rem;
         margin-bottom: clamp(0.65rem, 1.8vmin, 1.3rem);
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
-      .ob-desc strong { color: #141414; font-weight: 700; }
+      .ob-desc strong { color: #141414; font-weight: 800; }
 
-      /* ===== Services ===== */
       .ob-services {
         display: grid;
         grid-template-columns: 1fr;
@@ -362,10 +386,11 @@
         border: 1px solid rgba(28, 28, 28, 0.10);
         box-shadow: 0 1px 2px rgba(28, 28, 28, 0.04), 0 4px 14px rgba(28, 28, 28, 0.05);
         color: #1C1C1C;
-        font-size: clamp(0.66rem, 0.62rem + 0.28vw, 0.9rem);
+        font-size: clamp(0.66rem, 0.62rem + 0.28vw, 0.88rem);
         font-weight: 600;
         text-align: left;
         line-height: 1.25;
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
       .ob-service-icon {
         display: inline-flex;
@@ -381,21 +406,21 @@
       }
       .ob-service-icon svg { width: 0.95rem; height: 0.95rem; }
 
-      /* ===== CTA ===== */
       .ob-cta {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.45rem;
         border-radius: 0.55rem;
-        font-weight: 700;
+        font-weight: 800;
         background: #1C1C1C;
         color: #F3EFE8;
         padding: clamp(0.62rem, 1.6vmin, 1rem) clamp(1.2rem, 3.4vmin, 2.4rem);
-        font-size: clamp(0.8rem, 0.76rem + 0.35vw, 1.05rem);
+        font-size: clamp(0.8rem, 0.76rem + 0.35vw, 1.02rem);
         transition: background 0.2s ease, transform 0.2s ease;
         box-shadow: 0 6px 22px rgba(28, 28, 28, 0.22);
         border: 1px solid rgba(28, 28, 28, 0.85);
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
       .ob-cta:hover { background: #2A2A2A; transform: translateY(-1px); }
 
@@ -403,10 +428,10 @@
         color: rgba(28, 28, 28, 0.55);
         letter-spacing: 0.02em;
         margin-top: 0.5rem;
-        font-size: clamp(0.58rem, 0.54rem + 0.28vw, 0.76rem);
+        font-size: clamp(0.58rem, 0.54rem + 0.28vw, 0.74rem);
+        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
 
-      /* ===== Ajustements mobile ===== */
       @media (max-width: 899px) {
         .ob-brand { margin-bottom: 0.4rem; }
         .ob-tagline { margin-bottom: 0.45rem; }
@@ -419,7 +444,6 @@
         .ob-hint { display: none; }
       }
 
-      /* Très petits écrans (largeur) */
       @media (max-width: 400px) {
         .ob-brand-name { font-size: 0.95rem; }
         .ob-services { grid-template-columns: 1fr; }
@@ -428,7 +452,6 @@
         .onboarding-bg-clear { height: 55dvh; }
       }
 
-      /* Ajustements hauteur */
       @media (max-height: 820px) {
         .ob-tagline { margin-bottom: 0.45rem; }
         .ob-desc { margin-bottom: 0.55rem; }
@@ -454,9 +477,7 @@
 <body>
 
   <!-- =========================================================
-       ONBOARDING — portrait.png en background UNIQUE
-       Desktop : image nette à gauche / contenu à droite
-       Mobile  : image nette en HAUT / contenu en BAS
+       ONBOARDING — portrait.png (desktop) / mobile-picture.png (mobile+tablette)
        ========================================================= -->
   <div id="onboarding" role="dialog" aria-modal="true" aria-label="Bienvenue chez ETS JEGO TRUST">
     <div class="onboarding-bg-clear" aria-hidden="true"></div>
@@ -681,6 +702,7 @@
 
     <section id="view-accueil" class="view active" data-view="accueil">
 
+      <!-- ============================ HERO ============================ -->
       <div class="relative bg-chocolate-dark text-white overflow-hidden">
         <div class="absolute inset-0" aria-hidden="true">
           <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=70"
@@ -695,32 +717,112 @@
           <div class="max-w-3xl">
             <span
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-luxe text-caramel-light mb-6 backdrop-blur-sm">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              Votre partenaire de confiance à Yaoundé
+              <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+              Vous êtes à l'étranger ? Nous agissons pour vous au Cameroun
             </span>
             <h1
-              class="text-4xl sm:text-5xl lg:text-[3.6rem] font-display font-semibold text-white leading-[1.08] text-balance mb-5">
-              Vos affaires, vos projets,<br class="hidden sm:block" />
-              <span class="text-caramel-light">notre engagement.</span>
+              class="text-3xl sm:text-4xl lg:text-[3.2rem] font-display font-semibold text-white leading-[1.1] text-balance mb-6">
+              Vous êtes à l'étranger ?<br class="hidden sm:block" />
+              <span class="text-caramel-light">Je m'occupe de vos affaires au Cameroun.</span>
             </h1>
-            <p class="text-lg text-stone-light/85 leading-relaxed mb-8 max-w-2xl">
-              JEGO TRUST vous accompagne dans vos démarches administratives, vos opérations commerciales, vos
-              projets immobiliers et vos solutions numériques.
+            <p class="text-base md:text-lg text-stone-light/90 leading-relaxed mb-8 max-w-2xl">
+              Vous n'avez personne sur place pour vous aider ? Je suis vos pieds, vos yeux et votre voix au Cameroun.
+              Vous restez chez vous, je m'occupe de tout, avec <strong class="text-white">photos, vidéos et reçus à l'appui.</strong>
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
-              <button type="button" class="btn-primary" data-view-link="services">
+              <a href="https://wa.me/237650415547?text=Bonjour%20JEGO%20TRUST%2C%20je%20suis%20%C3%A0%20l%27%C3%A9tranger%20et%20j%27ai%20besoin%20de%20vos%20services%20au%20Cameroun."
+                target="_blank" rel="noopener"
+                class="btn bg-trust text-white hover:bg-trust-dark shadow-card text-base px-7 py-4 font-bold">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Discuter sur WhatsApp
+              </a>
+              <button type="button"
+                class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark text-base px-7 py-4"
+                data-view-link="services">
                 Découvrir nos services
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-              <button type="button"
-                class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark"
-                data-view-link="contact">
-                Demander un accompagnement
               </button>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- ============================ NOS 5 SERVICES ============================ -->
+      <section class="section bg-white">
+        <div class="container-site">
+          <div class="max-w-2xl mb-12" data-aos="fade-up">
+            <span class="eyebrow">Nos 5 services</span>
+            <h2 class="section-title">Cinq façons concrètes de vous représenter au Cameroun.</h2>
+            <p class="section-subtitle">Vous êtes loin, mais chaque mission est exécutée comme si vous y étiez.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <article class="card card-accent card-body" data-aos="fade-up">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5">
+                <i data-lucide="user-check" class="w-6 h-6"></i>
+              </span>
+              <h3 class="text-lg font-bold mb-2">1. Représentation</h3>
+              <p class="text-sm text-stone leading-relaxed">
+                Je vous représente pour acheter en votre nom : <strong class="text-chocolate-dark">terrain, voiture,
+                marchandise, matériel.</strong> Je vérifie le bien, je vérifie les papiers, je négocie pour vous,
+                avec une procuration écrite.
+              </p>
+            </article>
+
+            <article class="card card-accent card-body" data-aos="fade-up" data-aos-delay="50">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+              </span>
+              <h3 class="text-lg font-bold mb-2">2. Accompagnement</h3>
+              <p class="text-sm text-stone leading-relaxed">
+                Je vous guide et je vous accompagne dans vos démarches. Je vous explique ce qu'il faut faire,
+                quelles pièces préparer, et je suis avec vous à chaque étape, <strong class="text-chocolate-dark">physiquement
+                ou à distance.</strong>
+              </p>
+            </article>
+
+            <article class="card card-accent card-body" data-aos="fade-up" data-aos-delay="100">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5">
+                <i data-lucide="search" class="w-6 h-6"></i>
+              </span>
+              <h3 class="text-lg font-bold mb-2">3. Recherche d'informations</h3>
+              <p class="text-sm text-stone leading-relaxed">
+                Vous avez besoin de savoir avant de décider ? Je me déplace, je me renseigne, je vérifie.
+                <strong class="text-chocolate-dark">Prix du marché, fiabilité d'un vendeur, état d'un dossier,
+                disponibilité d'un produit.</strong> Vous recevez une information vraie, vérifiée sur place.
+              </p>
+            </article>
+
+            <article class="card card-accent card-body" data-aos="fade-up">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5">
+                <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+              </span>
+              <h3 class="text-lg font-bold mb-2">4. Suivi de procédure</h3>
+              <p class="text-sm text-stone leading-relaxed">
+                Je suis vos dossiers dans les administrations : <strong class="text-chocolate-dark">titre foncier,
+                douane, impôts, RCCM, préfecture.</strong> Je dépose, je relance, je récupère le document final
+                et je vous l'envoie.
+              </p>
+            </article>
+
+            <article class="card card-accent card-body md:col-span-2 lg:col-span-2" data-aos="fade-up" data-aos-delay="50">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-btn bg-caramel/10 text-caramel mb-5">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </span>
+              <h3 class="text-lg font-bold mb-2">5. Courses et commissions diverses</h3>
+              <p class="text-sm text-stone leading-relaxed mb-3">
+                Récupération de colis, dépôt de courrier urgent, paiement de facture, livraison de documents,
+                comparaison de produits en magasin.
+              </p>
+              <p class="text-sm text-chocolate-dark font-semibold">
+                Tout ce que vous ne pouvez pas faire à distance, je le fais pour vous.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </section>
 
       <div class="border-b border-stone-medium/60 bg-white">
         <div class="container-site py-5 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -947,22 +1049,72 @@
         </div>
       </section>
 
+      <!-- ============================ COMMENT ÇA MARCHE ? ============================ -->
+      <section class="section section-alt">
+        <div class="container-site">
+          <div class="max-w-2xl mb-12" data-aos="fade-up">
+            <span class="eyebrow">Comment ça marche ?</span>
+            <h2 class="section-title">Trois étapes simples, zéro stress.</h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5 mb-10">
+            <div class="card card-body text-center" data-aos="fade-up">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-caramel text-white font-display font-bold text-xl mb-4">
+                1
+              </span>
+              <h3 class="text-lg font-bold mb-2">Vous m'écrivez sur WhatsApp</h3>
+              <p class="text-sm text-stone leading-relaxed">Vous m'expliquez votre besoin, simplement, comme à un proche.</p>
+            </div>
+            <div class="card card-body text-center" data-aos="fade-up" data-aos-delay="100">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-caramel text-white font-display font-bold text-xl mb-4">
+                2
+              </span>
+              <h3 class="text-lg font-bold mb-2">Vous m'envoyez votre procuration</h3>
+              <p class="text-sm text-stone leading-relaxed">Ou votre autorisation écrite, pour agir en votre nom en toute légalité.</p>
+            </div>
+            <div class="card card-body text-center" data-aos="fade-up" data-aos-delay="200">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-caramel text-white font-display font-bold text-xl mb-4">
+                3
+              </span>
+              <h3 class="text-lg font-bold mb-2">Je m'en occupe</h3>
+              <p class="text-sm text-stone leading-relaxed">Vous recevez <strong class="text-chocolate-dark">photos, vidéos et reçus</strong> à chaque étape.</p>
+            </div>
+          </div>
+
+          <div class="text-center" data-aos="zoom-in">
+            <a href="https://wa.me/237650415547?text=Bonjour%20JEGO%20TRUST%2C%20je%20souhaite%20discuter%20d%27une%20mission%20au%20Cameroun."
+              target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-3 bg-trust text-white hover:bg-trust-dark shadow-card font-bold text-lg px-10 py-5 rounded-btn transition-all">
+              <i data-lucide="message-circle" class="w-6 h-6"></i>
+              Discuter sur WhatsApp
+            </a>
+            <p class="text-xs text-stone mt-4">Réponse rapide — nous convenons ensemble des modalités.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section bg-chocolate-dark text-white">
         <div class="container-site text-center max-w-3xl mx-auto" data-aos="zoom-in">
-          <h2 class="text-3xl md:text-4xl font-display font-semibold text-white mb-3 text-balance">Prêt à concrétiser
-            votre projet.</h2>
-          <p class="text-stone-light/80 text-base mb-7">Parlons de votre projet et trouvons ensemble la solution
-            adaptée.</p>
+          <i data-lucide="shield-check" class="w-10 h-10 text-caramel-light mx-auto mb-4"></i>
+          <h2 class="text-3xl md:text-4xl font-display font-semibold text-white mb-4 text-balance">
+            Zéro stress.
+          </h2>
+          <p class="text-stone-light/85 text-base md:text-lg leading-relaxed mb-7 max-w-2xl mx-auto">
+            Chaque mission est suivie avec preuves. Vous savez toujours où en est votre dossier.
+          </p>
           <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <button type="button" class="btn-primary" data-view-link="contact">
-              Contactez-nous
+            <a href="https://wa.me/237650415547?text=Bonjour%20JEGO%20TRUST%2C%20je%20souhaite%20discuter%20d%27une%20mission%20au%20Cameroun."
+              target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-3 bg-trust text-white hover:bg-trust-dark shadow-card font-bold text-base px-8 py-4 rounded-btn transition-all">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              Discuter sur WhatsApp
+            </a>
+            <button type="button"
+              class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark text-base px-8 py-4"
+              data-view-link="contact">
+              Nous écrire
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <a href="https://wa.me/237650415547?text=Bonjour%20ETS%20JEGO%20TRUST%2C%20je%20souhaite%20discuter%20d'un%20projet."
-              target="_blank" rel="noopener"
-              class="btn-outline border-white/40 text-white hover:bg-white hover:text-chocolate-dark">
-              WhatsApp direct
-            </a>
           </div>
         </div>
       </section>
