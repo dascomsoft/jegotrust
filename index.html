@@ -40,6 +40,7 @@
             stone: { DEFAULT: '#64748B', light: '#F8FAFC', medium: '#E2E8F0' },
             caramel: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#60A5FA' },
             trust: { DEFAULT: '#15803D', dark: '#166534', light: '#DCFCE7' },
+            jt: { navy: '#0F2557', deep: '#081534', gold: '#E5A93B', goldlight: '#F5C96B', cream: '#F3EFE8' },
           },
           fontFamily: {
             sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
@@ -129,343 +130,592 @@
       @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
       /* =========================================================
-         ONBOARDING — PALETTE BLANC CASSÉ UNIQUEMENT
-         Desktop : images/portrait.png
-         Mobile + Tablette : images/mobile-picture.png
-         Police : Nunito
+         ONBOARDING — DESIGN FIDÈLE AUX VISUELS (MOBILE & DESKTOP)
+         Mobile : onboard1.jpeg / mobile-background.png
+         Desktop : onboard.jpeg / desktop-background.png
          ========================================================= */
       #onboarding {
         position: fixed;
         inset: 0;
         z-index: 9999;
-        display: block;
-        overflow: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
         width: 100vw;
         height: 100dvh;
-        background: #F3EFE8;
+        background: #F4F6FA;
         font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+        -webkit-overflow-scrolling: touch;
       }
       #onboarding.is-hidden { display: none; }
 
-      /* Fond net : portrait.png (desktop) */
-      .onboarding-bg-clear {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        background-image: url('images/portrait.png');
-        background-size: cover;
-        background-position: left center;
-        background-repeat: no-repeat;
-      }
-
-      /* Fond flouté : portrait.png (desktop) */
-      .onboarding-bg-blur {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background-image: url('images/portrait.png');
-        background-size: cover;
-        background-position: left center;
-        background-repeat: no-repeat;
-        filter: blur(1px) saturate(0.1);
-        transform: scale(1.05);
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 40%, #000 56%, #000 100%);
-        mask-image: linear-gradient(to right, transparent 0%, transparent 40%, #000 56%, #000 100%);
-        pointer-events: none;
-      }
-
-      .onboarding-wash {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        background: linear-gradient(
-          to right,
-          rgba(243, 239, 232, 0.00) 0%,
-          rgba(243, 239, 232, 0.00) 38%,
-          rgba(243, 239, 232, 0.72) 52%,
-          rgba(243, 239, 232, 0.90) 70%,
-          rgba(243, 239, 232, 0.95) 100%
-        );
-        pointer-events: none;
-      }
-
-      .onboarding-grid {
-        position: relative;
-        z-index: 3;
-        display: grid;
-        grid-template-columns: 1fr;
-        width: 100%;
-        min-height: 100dvh;
-        padding:
-          calc(env(safe-area-inset-top, 0px) + 1.25rem)
-          clamp(1.25rem, 4vw, 3rem)
-          calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
-        box-sizing: border-box;
-      }
+      /* ---------- STRUCTURE GÉNÉRALE ---------- */
+      .ob-mobile-wrap { display: block; }
+      .ob-desktop-wrap { display: none; }
 
       @media (min-width: 900px) {
-        .onboarding-grid {
-          grid-template-columns: 42% 58%;
-          align-items: center;
-        }
+        .ob-mobile-wrap { display: none; }
+        .ob-desktop-wrap { display: block; }
       }
 
-      .onboarding-left { display: none; }
-      @media (min-width: 900px) {
-        .onboarding-left { display: block; }
-      }
-
-      .onboarding-right {
-        display: flex;
-        flex-direction: column;
+      /* ---------- BOUTONS D'ACTION ---------- */
+      .ob-btn-gold {
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
-        align-items: flex-start;
-        width: 100%;
-        max-width: 38rem;
-        margin-left: auto;
-        text-align: left;
-        color: #1C1C1C;
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+        gap: 0.6rem;
+        background: linear-gradient(180deg, #F2BE55 0%, #E5A93B 100%);
+        color: #081534;
+        font-weight: 800;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.9rem;
+        border-radius: 999px;
+        box-shadow: 0 6px 18px rgba(229, 169, 59, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: none;
+        cursor: pointer;
+        font-family: "Nunito", sans-serif;
       }
+      .ob-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(229, 169, 59, 0.5); }
 
       /* =========================================================
-         MOBILE + TABLETTE (< 900px)
-         Image dédiée : images/mobile-picture.png
+         VERSION MOBILE (onboard1.jpeg)
          ========================================================= */
-
-
-           @media (max-width: 899px) {
-        .onboarding-grid {
-          display: flex;
-          flex-direction: column;
-          grid-template-columns: none;
-          align-items: stretch;
-          justify-content: flex-end;
-          padding: 0;
-          height: 100dvh;
-          min-height: 100dvh;
-          overflow: hidden;
-        }
-
-        /* Image dédiée mobile/tablette (hauteur conservée à 58%) */
-        .onboarding-bg-clear {
-          inset: 0 0 auto 0;
-          height: 58dvh;
-          background-image: url('images/mobile-picture.png');
-          background-size: cover;
-          background-position: center top;
-          background-repeat: no-repeat;
-          background-color: #EDE6DB;
-        }
-
-        .onboarding-bg-blur { display: none; }
-
-        /* Voile : blanc cassé opaque dès 40% → tout le texte repose sur du blanc cassé */
-        .onboarding-wash {
-          inset: 0;
-          background: linear-gradient(
-            to bottom,
-            rgba(243, 239, 232, 0.00) 0%,
-            rgba(243, 239, 232, 0.00) 30%,
-            rgba(243, 239, 232, 0.65) 38%,
-            rgba(243, 239, 232, 0.95) 43%,
-            #F3EFE8 46%,
-            #F3EFE8 100%
-          );
-        }
-
-        .onboarding-left { display: none; }
-
-        /* Panneau de contenu : fond blanc cassé opaque qui prolonge le fond */
-        .onboarding-right {
-          margin: 0;
-          align-items: flex-start;
-          text-align: left;
-          background: #F3EFE8;
-          border-radius: 0;
-          padding: 0.9rem 1.15rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
-          max-width: 100%;
-          box-shadow: none;
-          border: none;
-          position: relative;
-          z-index: 4;
-          overflow-y: auto;
-          max-height: 58dvh;
-          -webkit-overflow-scrolling: touch;
-          /* Léger fondu du haut pour raccorder avec le voile */
-          border-top: 1px solid rgba(28, 28, 28, 0.06);
-        }
-
-        /* Contraste renforcé sur mobile */
-        .ob-title {
-          color: #0F172A;
-        }
-        .ob-desc {
-          color: #1F2937;
-          font-weight: 500;
-        }
-        .ob-desc strong {
-          color: #0F172A;
-          font-weight: 800;
-        }
-        .ob-brand-name {
-          color: #0F172A;
-        }
-        .ob-tagline {
-          color: #374151;
-          font-weight: 600;
-        }
-        .ob-service {
-          color: #0F172A;
-          background: #FFFFFF;
-          border-color: rgba(15, 23, 42, 0.12);
-        }
+      .ob-mobile-hero {
+        position: relative;
+        background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F8 0%, #DCE4F0 0%);
+        overflow: hidden;
+        padding-top: 1.1rem;
+      }
+      .ob-mobile-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('images/mobile-background.png');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.22;
+        pointer-events: none;
       }
 
-
-      /* ===== Marque ===== */
-      .ob-brand { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; }
-      .ob-brand-line { display: block; height: 1px; width: clamp(1.25rem, 5vw, 3.25rem); background: rgba(28, 28, 28, 0.35); }
-      .ob-brand-name {
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: #1C1C1C;
-        white-space: nowrap;
-        font-size: clamp(1rem, 0.85rem + 1.4vw, 1.9rem);
-        letter-spacing: clamp(0.08em, 0.5vw, 0.18em);
-      }
-      .ob-tagline {
-        text-transform: uppercase;
-        color: rgba(28, 28, 28, 0.62);
-        font-size: clamp(0.56rem, 0.5rem + 0.42vw, 0.82rem);
-        letter-spacing: 0.16em;
-        margin-bottom: clamp(0.6rem, 1.8vmin, 1.4rem);
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+      /* Voile clair localisé sur la zone des deux personnages (mobile) */
+      .ob-mobile-portrait-light {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 58%;
+        height: 78%;
+        z-index: 1;
+        background: radial-gradient(ellipse at 65% 55%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 45%, rgba(255,255,255,0) 75%);
+        pointer-events: none;
       }
 
-      .ob-title {
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
-        font-weight: 800;
-        color: #141414;
-        line-height: 1.18;
-        font-size: clamp(1.2rem, 1rem + 1.9vw, 2.4rem);
-        margin-bottom: clamp(0.4rem, 1.2vmin, 0.85rem);
-        text-wrap: balance;
+      .ob-mobile-topbar {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.4rem 1rem 0.2rem;
       }
-      .ob-desc {
-        color: rgba(28, 28, 28, 0.78);
-        line-height: 1.55;
-        font-size: clamp(0.74rem, 0.7rem + 0.4vw, 1rem);
-        max-width: 34rem;
-        margin-bottom: clamp(0.65rem, 1.8vmin, 1.3rem);
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
-      }
-      .ob-desc strong { color: #141414; font-weight: 800; }
-
-      .ob-services {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.45rem;
-        width: 100%;
-        max-width: 34rem;
-        margin: 0 0 clamp(0.7rem, 2vmin, 1.3rem) 0;
-        padding: 0;
-        list-style: none;
-      }
-      @media (min-width: 480px) {
-        .ob-services { grid-template-columns: 1fr 1fr; }
-      }
-      .ob-service {
+      .ob-mobile-logo {
         display: flex;
         align-items: center;
         gap: 0.55rem;
-        padding: 0.5rem 0.65rem;
-        border-radius: 0.55rem;
-        background: rgba(255, 255, 255, 0.82);
-        border: 1px solid rgba(28, 28, 28, 0.10);
-        box-shadow: 0 1px 2px rgba(28, 28, 28, 0.04), 0 4px 14px rgba(28, 28, 28, 0.05);
-        color: #1C1C1C;
-        font-size: clamp(0.66rem, 0.62rem + 0.28vw, 0.88rem);
-        font-weight: 600;
-        text-align: left;
-        line-height: 1.25;
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
       }
-      .ob-service-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.7rem;
-        height: 1.7rem;
+      .ob-jt-emblem {
+        position: relative;
+        width: 56px;
+        height: 56px;
         flex-shrink: 0;
-        border-radius: 0.45rem;
-        background: #EDE6DB;
-        color: #4A4034;
-        border: 1px solid rgba(28, 28, 28, 0.08);
       }
-      .ob-service-icon svg { width: 0.95rem; height: 0.95rem; }
+      .ob-jt-emblem svg { width: 100%; height: 100%; }
+      .ob-top-divider {
+        width: 1.5px;
+        height: 42px;
+        background: rgba(15, 37, 87, 0.35);
+      }
+      .ob-mobile-brand-col { display: flex; flex-direction: column; line-height: 1.05; }
+      .ob-mobile-brand-name {
+        font-weight: 900;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+        color: #0F2557;
+      }
+      .ob-mobile-brand-name span { color: #D49B2A; }
+      .ob-mobile-brand-sub {
+        font-size: 0.58rem;
+        font-style: italic;
+        color: #1E293B;
+        font-weight: 600;
+        margin-top: 2px;
+      }
 
-      .ob-cta {
+      .ob-mobile-content {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: end;
+        min-height: 430px;
+        padding: 0.5rem 0 0 1rem;
+      }
+      .ob-mobile-text {
+        padding-bottom: 1.2rem;
+      }
+      .ob-mobile-title-1 {
+        font-size: 1.55rem;
+        font-weight: 900;
+        color: #0F2557;
+        line-height: 1.08;
+        margin-bottom: 0.15rem;
+      }
+      .ob-mobile-title-2 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        color: #0F2557;
+        line-height: 1.08;
+        margin-bottom: 0.15rem;
+      }
+      .ob-mobile-title-3 {
+        font-size: 1.55rem;
+        font-weight: 900;
+        color: #C88F22;
+        line-height: 1.1;
+        margin-bottom: 0.6rem;
+      }
+      .ob-mobile-desc {
+        font-size: 0.72rem;
+        line-height: 1.45;
+        color: #1E293B;
+        font-weight: 600;
+        max-width: 190px;
+        margin-bottom: 0.6rem;
+      }
+      .ob-mobile-desc-line {
+        width: 48px;
+        height: 3px;
+        background: #D49B2A;
+        border-radius: 2px;
+      }
+      .ob-mobile-portrait {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        height: 100%;
+      }
+      .ob-mobile-portrait img {
+        width: 118%;
+        max-width: none;
+        height: auto;
+        object-fit: contain;
+        object-position: bottom right;
+        filter: drop-shadow(0 8px 18px rgba(8, 21, 52, 0.18));
+      }
+
+      /* 4 cartes services mobiles */
+      .ob-mobile-cards {
+        position: relative;
+        z-index: 4;
+        background: #F4F6FA;
+        padding: 0.75rem 0.6rem 1rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.45rem;
+        margin-top: -1.4rem;
+      }
+      .ob-m-card {
+        background: #FFFFFF;
+        border: 1.5px solid #E5A93B;
+        border-radius: 0.7rem;
+        padding: 0.85rem 0.25rem 0.55rem;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 4px 10px rgba(8, 21, 52, 0.06);
+      }
+      .ob-m-card-icon {
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #0F2557;
+        border: 2px solid #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        box-shadow: 0 3px 8px rgba(8, 21, 52, 0.25);
+      }
+      .ob-m-card-icon svg { width: 15px; height: 15px; }
+      .ob-m-card-title {
+        font-size: 0.56rem;
+        font-weight: 800;
+        color: #0F2557;
+        line-height: 1.2;
+        margin-top: 6px;
+      }
+
+      /* Bandeau bleu marine mobile */
+      .ob-mobile-band {
+        position: relative;
+        background: linear-gradient(135deg, #0F2557 0%, #081534 100%);
+        color: #FFFFFF;
+        padding: 1.2rem 1rem 1.1rem;
+        overflow: hidden;
+        border-radius: 24px 24px 0 0;
+        margin-top: -0.5rem;
+      }
+      .ob-mobile-band::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('images/mobile-background.png');
+        background-size: cover;
+        background-position: center bottom;
+        opacity: 0.12;
+        pointer-events: none;
+      }
+      .ob-mobile-band-top {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 0.85rem;
+      }
+      .ob-target-box {
+        position: relative;
+        width: 54px;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-right: 2px solid #E5A93B;
+        padding-right: 0.75rem;
+      }
+      .ob-target-box svg { width: 44px; height: 44px; }
+      .ob-band-headline {
+        font-size: 1.05rem;
+        font-weight: 900;
+        line-height: 1.15;
+      }
+      .ob-band-headline .white { color: #FFFFFF; }
+      .ob-band-headline .gold { color: #E5A93B; }
+      .ob-band-underline {
+        width: 82px;
+        height: 4px;
+        background: #E5A93B;
+        border-radius: 2px;
+        margin-top: 5px;
+        transform: skewX(-18deg);
+      }
+      .ob-band-list {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35rem 0.75rem;
+        margin-bottom: 1rem;
+        padding-left: 0.2rem;
+      }
+      .ob-band-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #F1F5F9;
+      }
+      .ob-band-list li svg { width: 14px; height: 14px; color: #E5A93B; flex-shrink: 0; }
+
+      .ob-mobile-band-cta {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.4rem;
+      }
+
+      .ob-mobile-bottom-strip {
+        position: relative;
+        z-index: 2;
+        background: #FFFFFF;
+        color: #0F2557;
+        border-radius: 18px;
+        padding: 0.7rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      }
+      .ob-mobile-bottom-strip svg { width: 18px; height: 18px; color: #0F2557; flex-shrink: 0; }
+
+      /* =========================================================
+         VERSION DESKTOP (onboard.jpeg) — SANS ONGLETS NI NUMÉRO
+         ========================================================= */
+      .ob-desktop-wrap {
+        min-height: 100dvh;
+        background: #F4F6FA;
+      }
+
+      /* Barre supérieure fondue dans le fond blanc */
+      .ob-desktop-header {
+        background: #FFFFFF;
+        padding: 0.65rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        box-shadow: none;
+        border: none;
+        position: relative;
+        z-index: 10;
+      }
+      .ob-desktop-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .ob-desktop-logo-img {
+        height: 64px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+      .ob-desktop-brand-col {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+        padding-left: 0.75rem;
+        border-left: 1.5px solid rgba(15, 37, 87, 0.2);
+      }
+      .ob-desktop-brand-name {
+        font-size: 1.55rem;
+        font-weight: 900;
+        color: #0F2557;
+      }
+      .ob-desktop-brand-name .white { color: #FFFFFF; }
+      .ob-desktop-brand-name .gold { color: #D49B2A; }
+      .ob-desktop-brand-sub {
+        font-size: 0.68rem;
+        font-style: italic;
+        font-weight: 700;
+        color: #1E293B;
+        margin-top: 2px;
+      }
+
+      .ob-desktop-hero {
+        position: relative;
+        background: linear-gradient(120deg, #0B1E47 0%, #14326E 45%, #1E4B9E 100%);
+        overflow: hidden;
+        padding: 2.5rem 2.5rem 0 2.5rem;
+      }
+      .ob-desktop-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('images/desktop-background.png');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.28;
+        pointer-events: none;
+      }
+      .ob-desktop-hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: end;
+        gap: 1.5rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        min-height: 540px;
+      }
+      .ob-desktop-copy {
+        padding-bottom: 3.2rem;
+        color: #FFFFFF;
+      }
+      .ob-d-eyebrow {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 0.2rem;
+      }
+      .ob-d-title {
+        font-size: 3.2rem;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        margin-bottom: 0.6rem;
+      }
+      .ob-d-title .white { color: #FFFFFF; }
+      .ob-d-title .gold { color: #E5A93B; }
+      .ob-d-sub {
+        font-size: 1.45rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: #FFFFFF;
+        margin-bottom: 0.4rem;
+      }
+      .ob-d-sub .gold { color: #E5A93B; }
+      .ob-d-underline {
+        width: 72px;
+        height: 4px;
+        background: #E5A93B;
+        border-radius: 2px;
+        margin: 0.6rem 0 1rem;
+      }
+      .ob-d-desc {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: #E2E8F0;
+        max-width: 440px;
+        margin-bottom: 0.65rem;
+      }
+      .ob-d-desc strong { color: #E5A93B; font-weight: 800; }
+      .ob-d-cta { margin-top: 1.2rem; }
+
+      .ob-desktop-portrait {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+      }
+      .ob-desktop-portrait img {
+        width: 100%;
+        max-width: 620px;
+        height: auto;
+        object-fit: contain;
+        object-position: bottom right;
+        filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.3));
+      }
+
+      /* 4 cartes services desktop */
+      .ob-desktop-cards {
+        position: relative;
+        z-index: 5;
+        background: #FFFFFF;
+        max-width: 1180px;
+        margin: -1.8rem auto 0;
+        border-radius: 18px 18px 0 0;
+        padding: 1rem 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        box-shadow: 0 -6px 24px rgba(8, 21, 52, 0.12);
+      }
+      .ob-d-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.25rem 0.5rem;
+      }
+      .ob-d-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #0F2557;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .ob-d-card-icon svg { width: 18px; height: 18px; }
+      .ob-d-card-title {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #0F2557;
+        line-height: 1.15;
+      }
+      .ob-d-card-sub {
+        font-size: 0.72rem;
+        color: #475569;
+        font-style: italic;
+        margin-top: 2px;
+      }
+
+      /* Bandeau inférieur desktop */
+      .ob-desktop-footer {
+        background: linear-gradient(90deg, #081534 0%, #0F2557 55%, #14326E 100%);
+        color: #FFFFFF;
+        padding: 1.5rem 2.5rem 1.3rem;
+      }
+      .ob-desktop-footer-grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+        padding-bottom: 1.1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .ob-d-pillar {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding-right: 0.8rem;
+        border-right: 1px solid rgba(229, 169, 59, 0.35);
+      }
+      .ob-d-pillar:last-child { border-right: none; }
+      .ob-d-pillar svg { width: 30px; height: 30px; color: #E5A93B; flex-shrink: 0; }
+      .ob-d-pillar-text strong {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.15;
+      }
+      .ob-d-pillar-text span {
+        display: block;
+        font-size: 0.7rem;
+        color: #CBD5E1;
+        font-style: italic;
+        margin-top: 2px;
+      }
+      .ob-desktop-signature {
+        max-width: 1280px;
+        margin: 0.8rem auto 0;
+        text-align: right;
+        font-size: 0.9rem;
+        font-style: italic;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.3;
+      }
+      .ob-desktop-signature span { color: #E5A93B; }
+      .ob-desktop-signature-line {
+        width: 140px;
+        height: 2px;
+        background: #E5A93B;
+        margin: 0.35rem 0 0 auto;
+        border-radius: 2px;
+      }
+
+      /* Bouton d'accès flottant / bien visible */
+      .ob-access-cta {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.45rem;
-        border-radius: 0.55rem;
+        gap: 0.55rem;
+        background: linear-gradient(180deg, #F2BE55 0%, #E5A93B 100%);
+        color: #081534;
         font-weight: 800;
-        background: #1C1C1C;
-        color: #F3EFE8;
-        padding: clamp(0.62rem, 1.6vmin, 1rem) clamp(1.2rem, 3.4vmin, 2.4rem);
-        font-size: clamp(0.8rem, 0.76rem + 0.35vw, 1.02rem);
-        transition: background 0.2s ease, transform 0.2s ease;
-        box-shadow: 0 6px 22px rgba(28, 28, 28, 0.22);
-        border: 1px solid rgba(28, 28, 28, 0.85);
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+        border-radius: 999px;
+        padding: 0.9rem 2rem;
+        font-size: 0.95rem;
+        box-shadow: 0 8px 22px rgba(229, 169, 59, 0.45);
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        font-family: "Nunito", sans-serif;
       }
-      .ob-cta:hover { background: #2A2A2A; transform: translateY(-1px); }
-
-      .ob-hint {
-        color: rgba(28, 28, 28, 0.55);
-        letter-spacing: 0.02em;
-        margin-top: 0.5rem;
-        font-size: clamp(0.58rem, 0.54rem + 0.28vw, 0.74rem);
-        font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
-      }
-
-      @media (max-width: 899px) {
-        .ob-brand { margin-bottom: 0.4rem; }
-        .ob-tagline { margin-bottom: 0.45rem; }
-        .ob-title { font-size: clamp(1.15rem, 4.6vw, 1.45rem); }
-        .ob-desc { font-size: clamp(0.72rem, 3.2vw, 0.86rem); }
-        .ob-service { font-size: clamp(0.64rem, 3vw, 0.76rem); padding: 0.45rem 0.55rem; gap: 0.45rem; }
-        .ob-service-icon { width: 1.45rem; height: 1.45rem; }
-        .ob-services { gap: 0.38rem; }
-        .ob-cta { width: 100%; }
-        .ob-hint { display: none; }
-      }
-
-      @media (max-width: 400px) {
-        .ob-brand-name { font-size: 0.95rem; }
-        .ob-services { grid-template-columns: 1fr; }
-        .ob-title { font-size: 1.05rem; }
-        .onboarding-right { padding: 0.85rem 0.95rem calc(env(safe-area-inset-bottom, 0px) + 0.95rem); }
-        .onboarding-bg-clear { height: 55dvh; }
-      }
-
-      @media (max-height: 820px) {
-        .ob-tagline { margin-bottom: 0.45rem; }
-        .ob-desc { margin-bottom: 0.55rem; }
-        .ob-services { margin-bottom: 0.65rem; }
-      }
-      @media (max-height: 640px) {
-        .ob-tagline, .ob-hint { display: none; }
-        .ob-title { font-size: clamp(1.05rem, 1rem + 1vw, 1.45rem); }
-        .ob-desc { font-size: 0.76rem; }
-      }
-      @media (max-height: 520px) {
-        .ob-desc { display: none; }
-        .ob-services { display: none; }
-      }
+      .ob-access-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(229, 169, 59, 0.55); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -477,81 +727,300 @@
 <body>
 
   <!-- =========================================================
-       ONBOARDING — portrait.png (desktop) / mobile-picture.png (mobile+tablette)
+       ONBOARDING — VERSION MOBILE (onboard1.jpeg) & DESKTOP (onboard.jpeg)
        ========================================================= -->
   <div id="onboarding" role="dialog" aria-modal="true" aria-label="Bienvenue chez ETS JEGO TRUST">
-    <div class="onboarding-bg-clear" aria-hidden="true"></div>
-    <div class="onboarding-bg-blur" aria-hidden="true"></div>
-    <div class="onboarding-wash" aria-hidden="true"></div>
 
-    <div class="onboarding-grid">
-      <div class="onboarding-left" aria-hidden="true"></div>
+    <!-- ================= VERSION MOBILE ================= -->
+    <div class="ob-mobile-wrap">
+      <div class="ob-mobile-hero">
+        <div class="ob-mobile-hero-bg" aria-hidden="true"></div>
+        <div class="ob-mobile-portrait-light" aria-hidden="true"></div>
 
-      <div class="onboarding-right">
-        <div class="ob-brand">
-          <span class="ob-brand-line" aria-hidden="true"></span>
-          <span class="ob-brand-name">JEGO TRUST</span>
-          <span class="ob-brand-line" aria-hidden="true"></span>
+        <!-- En-tête logo (sans hamburger) -->
+        <div class="ob-mobile-topbar">
+          <!-- <div class="ob-mobile-logo">
+            <img src="images/logotrust.jpeg" alt="Logo JEGO TRUST" class="h-12 w-auto object-contain" />
+            <div class="ob-mobile-brand-col">
+              <span class="ob-mobile-brand-name">JEGO <span>TRUST</span></span>
+              <span class="ob-mobile-brand-sub">Votre partenaire de confiance</span>
+            </div>
+          </div> -->
         </div>
-        <p class="ob-tagline">L'excellence discrète au service de vos ambitions</p>
 
-        <h1 class="ob-title">La confiance a dorénavant un visage.</h1>
+        <!-- Contenu principal + portrait -->
+        <div class="ob-mobile-content">
+          <div class="ob-mobile-text">
+            <div class="ob-mobile-title-1">Accompagner</div>
+            <div class="ob-mobile-title-2">Conseiller</div>
+            <div class="ob-mobile-title-3">Bâtir ensemble</div>
+            <p class="ob-mobile-desc">
+              Une agence d'affaires engagée à vos côtés pour vous offrir des solutions fiables et sur mesure.
+            </p>
+            <div class="ob-mobile-desc-line"></div>
+          </div>
 
-        <p class="ob-desc">
-          Vous êtes à distance, vous n'avez pas la bonne information, vous souhaitez être discret…
-          <strong>Jego Trust vous représente et vous accompagne</strong>
-          dans vos démarches administratives, vos projets commerciaux et immobiliers.
-        </p>
+          <div class="ob-mobile-portrait">
+            <img src="images/onboard-team.png" alt="Équipe JEGO TRUST" />
+          </div>
+        </div>
+      </div>
 
-        <ul class="ob-services" role="list">
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="briefcase" class="w-4 h-4"></i>
-            </span>
-            <span>Représentation commerciale</span>
+      <!-- 4 cartes services -->
+      <div class="ob-mobile-cards">
+        <div class="ob-m-card">
+          <div class="ob-m-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/>
+            </svg>
+          </div>
+          <div class="ob-m-card-title">Accompagnement<br>&amp; Conseil</div>
+        </div>
+        <div class="ob-m-card">
+          <div class="ob-m-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="ob-m-card-title">Représentation<br>Commerciale</div>
+        </div>
+        <div class="ob-m-card">
+          <div class="ob-m-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="ob-m-card-title">Expertise<br>Administrative</div>
+        </div>
+        <div class="ob-m-card">
+          <div class="ob-m-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </div>
+          <div class="ob-m-card-title">Suivi &amp; Assistance<br>Personnalisée</div>
+        </div>
+      </div>
+
+      <!-- Bandeau bleu marine -->
+      <div class="ob-mobile-band">
+        <div class="ob-mobile-band-top">
+          <div class="ob-target-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" stroke="#E5A93B" stroke-width="4"/>
+              <circle cx="32" cy="32" r="18" stroke="#E5A93B" stroke-width="4"/>
+              <circle cx="32" cy="32" r="8" fill="#E5A93B"/>
+              <path d="M32 32 L54 14" stroke="#E5A93B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48 14 L54 14 L54 20" stroke="#E5A93B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ob-band-headline">
+              <span class="white">Votre réussite,</span><br>
+              <span class="gold">notre priorité</span>
+              <div class="ob-band-underline"></div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="ob-band-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Professionnalisme
           </li>
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="handshake" class="w-4 h-4"></i>
-            </span>
-            <span>Accompagnement</span>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Fiabilité
           </li>
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="search" class="w-4 h-4"></i>
-            </span>
-            <span>Recherche d'informations</span>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Proximité
           </li>
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-            </span>
-            <span>Suivi de procédure</span>
-          </li>
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="package" class="w-4 h-4"></i>
-            </span>
-            <span>Expédition de colis</span>
-          </li>
-          <li class="ob-service">
-            <span class="ob-service-icon" aria-hidden="true">
-              <i data-lucide="smartphone" class="w-4 h-4"></i>
-            </span>
-            <span>Développement d'applications</span>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Résultats
           </li>
         </ul>
 
-        <button type="button" id="onboarding-enter" class="ob-cta">
-          Accéder au site
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
+        <div class="ob-mobile-band-cta">
+          <button type="button" id="onboarding-enter-mobile" class="ob-btn-gold">
+            Découvrir nos services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
 
-        <p class="ob-hint">Cliquez sur « Accéder au site » pour entrer.</p>
+        <div class="ob-mobile-bottom-strip">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span>JEGO TRUST, plus qu'une agence, un partenaire durable.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VERSION DESKTOP ================= -->
+    <div class="ob-desktop-wrap">
+      <!-- Barre supérieure fondue dans le fond blanc, logo logotrust.jpeg -->
+      <div class="ob-desktop-header">
+        <div class="ob-desktop-logo">
+          <img src="images/logotrust.jpeg" alt="Logo JEGO TRUST" class="ob-desktop-logo-img" />
+          <div class="ob-desktop-brand-col">
+            <span class="ob-desktop-brand-name"><span class="white">JEGO</span> <span class="gold">TRUST</span></span>
+            <span class="ob-desktop-brand-sub">Confiance • Accompagnement • Réussite</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Desktop -->
+      <div class="ob-desktop-hero">
+        <div class="ob-desktop-hero-bg" aria-hidden="true"></div>
+
+        <div class="ob-desktop-hero-grid">
+          <div class="ob-desktop-copy">
+            <p class="ob-d-eyebrow">Agence d'Affaires</p>
+            <h1 class="ob-d-title"><span class="white">JEGO</span> <span class="gold">TRUST</span></h1>
+            <p class="ob-d-sub">Votre partenaire de <span class="gold">confiance</span><br>pour un avenir durable</p>
+            <div class="ob-d-underline"></div>
+            <p class="ob-d-desc">
+              Accompagnement, représentation commerciale, expertise immobilière et suivi administratif.
+            </p>
+            <p class="ob-d-desc">
+              <strong>Ensemble, concrétisons vos projets !</strong>
+            </p>
+            <div class="ob-d-cta">
+              <button type="button" id="onboarding-enter-desktop" class="ob-access-cta">
+                Découvrir nos services
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-desktop-portrait">
+            <img src="images/onboard-team.png" alt="Équipe JEGO TRUST" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 cartes services Desktop -->
+      <div class="ob-desktop-cards">
+        <div class="ob-d-card">
+          <div class="ob-d-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ob-d-card-title">Accompagnement</div>
+            <div class="ob-d-card-sub">Un soutien sur mesure</div>
+          </div>
+        </div>
+
+        <div class="ob-d-card">
+          <div class="ob-d-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ob-d-card-title">Représentation Commerciale</div>
+            <div class="ob-d-card-sub">Boostez vos opportunités</div>
+          </div>
+        </div>
+
+        <div class="ob-d-card">
+          <div class="ob-d-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ob-d-card-title">Expertise Immobilière</div>
+            <div class="ob-d-card-sub">Investissez sereinement</div>
+          </div>
+        </div>
+
+        <div class="ob-d-card">
+          <div class="ob-d-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ob-d-card-title">Suivi Administratif</div>
+            <div class="ob-d-card-sub">Une gestion maîtrisée</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeau inférieur Desktop -->
+      <div class="ob-desktop-footer">
+        <div class="ob-desktop-footer-grid">
+          <div class="ob-d-pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <div class="ob-d-pillar-text">
+              <strong>Fiabilité</strong>
+              <span>et professionnalisme</span>
+            </div>
+          </div>
+
+          <div class="ob-d-pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M12 12l7-7"/>
+            </svg>
+            <div class="ob-d-pillar-text">
+              <strong>Solutions</strong>
+              <span>sur mesure</span>
+            </div>
+          </div>
+
+          <div class="ob-d-pillar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <div class="ob-d-pillar-text">
+              <strong>Une équipe engagée</strong>
+              <span>à vos côtés</span>
+            </div>
+          </div>
+
+          <div class="ob-d-pillar">
+            <div class="ob-d-pillar-text">
+              <strong>JEGO TRUST,</strong>
+              <span>plus qu'un service, un partenaire de confiance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-desktop-signature">
+          <span>JEGO TRUST,</span> plus qu'un service, un partenaire de confiance
+          <div class="ob-desktop-signature-line"></div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Contenu du site (masqué tant que l'onboarding est ouvert) -->
   <a href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-caramel focus:text-white focus:rounded-btn">
     Aller au contenu principal
@@ -1876,7 +2345,6 @@
 
     function initOnboarding() {
       const onboarding = $('#onboarding');
-      const enterBtn = $('#onboarding-enter');
       if (!onboarding) return;
 
       let seen = false;
@@ -1885,17 +2353,20 @@
 
       document.body.classList.add('onboarding-open');
 
-      if (enterBtn) {
-        enterBtn.addEventListener('click', () => {
-          onboarding.classList.add('is-hidden');
-          try { sessionStorage.setItem('ejt-onboarding-seen', '1'); } catch { }
-          document.body.classList.remove('onboarding-open');
-          setTimeout(() => {
-            if (onboarding.parentNode) onboarding.remove();
-            if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
-          }, 50);
-        });
-      }
+      const closeOnboarding = () => {
+        onboarding.classList.add('is-hidden');
+        try { sessionStorage.setItem('ejt-onboarding-seen', '1'); } catch { }
+        document.body.classList.remove('onboarding-open');
+        setTimeout(() => {
+          if (onboarding.parentNode) onboarding.remove();
+          if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
+        }, 50);
+      };
+
+      const btnMobile = $('#onboarding-enter-mobile');
+      const btnDesktop = $('#onboarding-enter-desktop');
+      if (btnMobile) btnMobile.addEventListener('click', closeOnboarding);
+      if (btnDesktop) btnDesktop.addEventListener('click', closeOnboarding);
     }
 
     function showView(viewName, arg) {
